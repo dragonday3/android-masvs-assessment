@@ -1,0 +1,1230 @@
+masvs_version: v2.1.0
+masvs_commit: 8e133d09f4140518ed04cc254b18be9ff4990ffc
+mastg_version: v2.0.0
+mastg_commit: 990472dbcffe126f5556045d60270c4ffdfdde72
+controls:
+  MASVS-AUTH-1: The app uses secure authentication and authorization protocols and
+    follows the relevant best practices.
+  MASVS-AUTH-2: The app performs local authentication securely according to the platform
+    best practices.
+  MASVS-AUTH-3: The app secures sensitive operations with additional authentication.
+  MASVS-CODE-1: The app requires an up-to-date platform version.
+  MASVS-CODE-2: The app has a mechanism for enforcing app updates.
+  MASVS-CODE-3: The app only uses software components without known vulnerabilities.
+  MASVS-CODE-4: The app validates and sanitizes all untrusted inputs.
+  MASVS-CRYPTO-1: The app employs current strong cryptography and uses it according
+    to industry best practices.
+  MASVS-CRYPTO-2: The app performs key management according to industry best practices.
+  MASVS-NETWORK-1: The app secures all network traffic according to the current best
+    practices.
+  MASVS-NETWORK-2: The app performs identity pinning for all remote endpoints under
+    the developer's control.
+  MASVS-PLATFORM-1: The app uses IPC mechanisms securely.
+  MASVS-PLATFORM-2: The app uses WebViews securely.
+  MASVS-PLATFORM-3: The app uses the user interface securely.
+  MASVS-PRIVACY-1: The app minimizes access to sensitive data and resources.
+  MASVS-PRIVACY-2: The app prevents identification of the user.
+  MASVS-PRIVACY-3: The app is transparent about data collection and usage.
+  MASVS-PRIVACY-4: The app offers user control over their data.
+  MASVS-RESILIENCE-1: The app validates the integrity of the platform.
+  MASVS-RESILIENCE-2: The app implements anti-tampering mechanisms.
+  MASVS-RESILIENCE-3: The app implements anti-static analysis mechanisms.
+  MASVS-RESILIENCE-4: The app implements anti-dynamic analysis techniques.
+  MASVS-STORAGE-1: The app securely stores sensitive data.
+  MASVS-STORAGE-2: The app prevents leakage of sensitive data.
+android_tests:
+  MASTG-TEST-0001:
+    path: tests
+    title: Testing Local Storage for Sensitive Data
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-1
+    status: deprecated
+  MASTG-TEST-0002:
+    path: tests
+    title: Testing Local Storage for Input Validation
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0003:
+    path: tests
+    title: Testing Logs for Sensitive Data
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-2
+    status: deprecated
+  MASTG-TEST-0004:
+    path: tests
+    title: Determining Whether Sensitive Data Is Shared with Third Parties via Embedded
+      Services
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-2
+    status: deprecated
+  MASTG-TEST-0005:
+    path: tests
+    title: Determining Whether Sensitive Data Is Shared with Third Parties via Notifications
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-2
+    status: deprecated
+  MASTG-TEST-0006:
+    path: tests
+    title: Determining Whether the Keyboard Cache Is Disabled for Text Input Fields
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-2
+    status: deprecated
+  MASTG-TEST-0007:
+    path: tests
+    title: Determining Whether Sensitive Stored Data Has Been Exposed via IPC Mechanisms
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-1
+    status: deprecated
+  MASTG-TEST-0008:
+    path: tests
+    title: Checking for Sensitive Data Disclosure Through the User Interface
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-3
+    status: deprecated
+  MASTG-TEST-0009:
+    path: tests
+    title: Testing Backups for Sensitive Data
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-2
+    status: deprecated
+  MASTG-TEST-0010:
+    path: tests
+    title: Finding Sensitive Information in Auto-Generated Screenshots
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-3
+    status: deprecated
+  MASTG-TEST-0011:
+    path: tests
+    title: Testing Memory for Sensitive Data
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-2
+    status: deprecated
+  MASTG-TEST-0012:
+    path: tests
+    title: Testing the Device-Access-Security Policy
+    category: MASVS-STORAGE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-STORAGE-1
+    status: deprecated
+  MASTG-TEST-0013:
+    path: tests
+    title: Testing Symmetric Cryptography
+    category: MASVS-CRYPTO
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CRYPTO-1
+    status: deprecated
+  MASTG-TEST-0014:
+    path: tests
+    title: Testing the Configuration of Cryptographic Standard Algorithms
+    category: MASVS-CRYPTO
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CRYPTO-1
+    status: deprecated
+  MASTG-TEST-0015:
+    path: tests
+    title: Testing the Purposes of Keys
+    category: MASVS-CRYPTO
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CRYPTO-2
+    status: deprecated
+  MASTG-TEST-0016:
+    path: tests
+    title: Testing Random Number Generation
+    category: MASVS-CRYPTO
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CRYPTO-1
+    status: deprecated
+  MASTG-TEST-0017:
+    path: tests
+    title: Testing Confirm Credentials
+    category: MASVS-AUTH
+    weakness: null
+    masvs_v2_id:
+    - MASVS-AUTH-2
+    status: deprecated
+  MASTG-TEST-0018:
+    path: tests
+    title: Testing Biometric Authentication
+    category: MASVS-AUTH
+    weakness: null
+    masvs_v2_id:
+    - MASVS-AUTH-2
+    status: deprecated
+  MASTG-TEST-0019:
+    path: tests
+    title: Testing Data Encryption on the Network
+    category: MASVS-NETWORK
+    weakness: null
+    masvs_v2_id:
+    - MASVS-NETWORK-1
+    status: deprecated
+  MASTG-TEST-0020:
+    path: tests
+    title: Testing the TLS Settings
+    category: MASVS-NETWORK
+    weakness: null
+    masvs_v2_id:
+    - MASVS-NETWORK-1
+    status: deprecated
+  MASTG-TEST-0021:
+    path: tests
+    title: Testing Endpoint Identify Verification
+    category: MASVS-NETWORK
+    weakness: null
+    masvs_v2_id:
+    - MASVS-NETWORK-1
+    status: deprecated
+  MASTG-TEST-0022:
+    path: tests
+    title: Testing Custom Certificate Stores and Certificate Pinning
+    category: MASVS-NETWORK
+    weakness: null
+    masvs_v2_id:
+    - MASVS-NETWORK-2
+    status: deprecated
+  MASTG-TEST-0023:
+    path: tests
+    title: Testing the Security Provider
+    category: MASVS-NETWORK
+    weakness: null
+    masvs_v2_id:
+    - MASVS-NETWORK-1
+    status: deprecated
+  MASTG-TEST-0024:
+    path: tests
+    title: Testing for App Permissions
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-1
+    status: deprecated
+  MASTG-TEST-0025:
+    path: tests
+    title: Testing for Injection Flaws
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0026:
+    path: tests
+    title: Testing Implicit Intents
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0027:
+    path: tests
+    title: Testing for URL Loading in WebViews
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0028:
+    path: tests
+    title: Testing Deep Links
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-1
+    status: deprecated
+  MASTG-TEST-0029:
+    path: tests
+    title: Testing for Sensitive Functionality Exposure Through IPC
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-1
+    status: deprecated
+  MASTG-TEST-0030:
+    path: tests
+    title: Testing for Vulnerable Implementation of PendingIntent
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-1
+    status: deprecated
+  MASTG-TEST-0031:
+    path: tests
+    title: Testing JavaScript Execution in WebViews
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-2
+    status: deprecated
+  MASTG-TEST-0032:
+    path: tests
+    title: Testing WebView Protocol Handlers
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-2
+    status: deprecated
+  MASTG-TEST-0033:
+    path: tests
+    title: Testing for Java Objects Exposed Through WebViews
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-2
+    status: deprecated
+  MASTG-TEST-0034:
+    path: tests
+    title: Testing Object Persistence
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0035:
+    path: tests
+    title: Testing for Overlay Attacks
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-3
+    status: deprecated
+  MASTG-TEST-0036:
+    path: tests
+    title: Testing Enforced Updating
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-2
+    status: deprecated
+  MASTG-TEST-0037:
+    path: tests
+    title: Testing WebViews Cleanup
+    category: MASVS-PLATFORM
+    weakness: null
+    masvs_v2_id:
+    - MASVS-PLATFORM-2
+    status: deprecated
+  MASTG-TEST-0038:
+    path: tests
+    title: Making Sure that the App is Properly Signed
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-2
+    status: deprecated
+  MASTG-TEST-0039:
+    path: tests
+    title: Testing whether the App is Debuggable
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-4
+    status: deprecated
+  MASTG-TEST-0040:
+    path: tests
+    title: Testing for Debugging Symbols
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-3
+    status: deprecated
+  MASTG-TEST-0041:
+    path: tests
+    title: Testing for Debugging Code and Verbose Error Logging
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-3
+    status: deprecated
+  MASTG-TEST-0042:
+    path: tests
+    title: Checking for Weaknesses in Third Party Libraries
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-3
+    status: deprecated
+  MASTG-TEST-0043:
+    path: tests
+    title: Memory Corruption Bugs
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0044:
+    path: tests
+    title: Make Sure That Free Security Features Are Activated
+    category: MASVS-CODE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-CODE-4
+    status: deprecated
+  MASTG-TEST-0045:
+    path: tests
+    title: Testing Root Detection
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-1
+    status: deprecated
+  MASTG-TEST-0046:
+    path: tests
+    title: Testing Anti-Debugging Detection
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-4
+    status: deprecated
+  MASTG-TEST-0047:
+    path: tests
+    title: Testing File Integrity Checks
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-2
+    status: deprecated
+  MASTG-TEST-0048:
+    path: tests
+    title: Testing Reverse Engineering Tools Detection
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-4
+    status: deprecated
+  MASTG-TEST-0049:
+    path: tests
+    title: Testing Emulator Detection
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-1
+    status: deprecated
+  MASTG-TEST-0050:
+    path: tests
+    title: Testing Runtime Integrity Checks
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-2
+    status: deprecated
+  MASTG-TEST-0051:
+    path: tests
+    title: Testing Obfuscation
+    category: MASVS-RESILIENCE
+    weakness: null
+    masvs_v2_id:
+    - MASVS-RESILIENCE-3
+    status: deprecated
+  MASTG-TEST-0200:
+    path: tests-beta
+    title: Files Written to External Storage
+    category: MASVS-STORAGE
+    weakness: MASWE-0007
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0201:
+    path: tests-beta
+    title: Runtime Use of APIs to Access External Storage
+    category: MASVS-STORAGE
+    weakness: MASWE-0007
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0202:
+    path: tests-beta
+    title: References to APIs and Permissions for Accessing External Storage
+    category: MASVS-STORAGE
+    weakness: MASWE-0007
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0203:
+    path: tests-beta
+    title: Runtime Use of Logging APIs
+    category: MASVS-STORAGE
+    weakness: MASWE-0001
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0204:
+    path: tests-beta
+    title: Insecure Random API Usage
+    category: MASVS-CRYPTO
+    weakness: MASWE-0027
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0205:
+    path: tests-beta
+    title: Non-random Sources Usage
+    category: MASVS-CRYPTO
+    weakness: MASWE-0027
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0206:
+    path: tests-beta
+    title: Undeclared PII in Network Traffic Capture
+    category: MASVS-PRIVACY
+    weakness: MASWE-0108
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0207:
+    path: tests-beta
+    title: Runtime Storage of Unencrypted Data in the App Sandbox
+    category: MASVS-STORAGE
+    weakness: MASWE-0006
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0208:
+    path: tests-beta
+    title: Insufficient Key Sizes
+    category: MASVS-CRYPTO
+    weakness: MASWE-0009
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0212:
+    path: tests-beta
+    title: Use of Hardcoded Cryptographic Keys in Code
+    category: MASVS-CRYPTO
+    weakness: MASWE-0014
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0216:
+    path: tests-beta
+    title: Sensitive Data Not Excluded From Backup
+    category: MASVS-STORAGE
+    weakness: MASWE-0004
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0217:
+    path: tests-beta
+    title: Insecure TLS Protocols Explicitly Allowed in Code
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0218:
+    path: tests-beta
+    title: Insecure TLS Protocols in Network Traffic
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0221:
+    path: tests-beta
+    title: Broken Symmetric Encryption Algorithms
+    category: MASVS-CRYPTO
+    weakness: MASWE-0020
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0222:
+    path: tests-beta
+    title: Position Independent Code (PIC) Not Enabled
+    category: MASVS-CODE
+    weakness: MASWE-0116
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0223:
+    path: tests-beta
+    title: Stack Canaries Not Enabled
+    category: MASVS-CODE
+    weakness: MASWE-0116
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0224:
+    path: tests-beta
+    title: Usage of Insecure APK Signature Version
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0104
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0225:
+    path: tests-beta
+    title: Usage of Insecure APK Signature Key Size
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0104
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0226:
+    path: tests-beta
+    title: Debuggable Flag Enabled in the AndroidManifest
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0067
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0227:
+    path: tests-beta
+    title: Debugging Enabled for WebViews
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0067
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0231:
+    path: tests-beta
+    title: References to Logging APIs
+    category: MASVS-STORAGE
+    weakness: MASWE-0001
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0232:
+    path: tests-beta
+    title: Broken Symmetric Encryption Modes
+    category: MASVS-CRYPTO
+    weakness: MASWE-0020
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0233:
+    path: tests-beta
+    title: Hardcoded HTTP URLs
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0234:
+    path: tests-beta
+    title: Missing Implementation of Server Hostname Verification with SSLSockets
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0235:
+    path: tests-beta
+    title: Android App Configurations Allowing Cleartext Traffic
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0236:
+    path: tests-beta
+    title: Cleartext Traffic Observed on the Network
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0237:
+    path: tests-beta
+    title: Cross-Platform Framework Configurations Allowing Cleartext Traffic
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0238:
+    path: tests-beta
+    title: Runtime Use of Network APIs Transmitting Cleartext Traffic
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0239:
+    path: tests-beta
+    title: Using low-level APIs (e.g. Socket) to set up a custom HTTP connection
+    category: MASVS-NETWORK
+    weakness: MASWE-0050
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0242:
+    path: tests-beta
+    title: Missing Certificate Pinning in Network Security Configuration
+    category: MASVS-NETWORK
+    weakness: MASWE-0047
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0243:
+    path: tests-beta
+    title: Expired Certificate Pins in the Network Security Configuration
+    category: MASVS-NETWORK
+    weakness: MASWE-0047
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0244:
+    path: tests-beta
+    title: Missing Certificate Pinning in Network Traffic
+    category: MASVS-NETWORK
+    weakness: MASWE-0047
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0245:
+    path: tests-beta
+    title: References to Platform Version APIs
+    category: MASVS-CODE
+    weakness: MASWE-0077
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0247:
+    path: tests-beta
+    title: References to APIs for Detecting Secure Screen Lock
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0008
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0249:
+    path: tests-beta
+    title: Runtime Use of Secure Screen Lock Detection APIs
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0008
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0250:
+    path: tests-beta
+    title: References to Content Provider Access in WebViews
+    category: MASVS-PLATFORM
+    weakness: MASWE-0069
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0251:
+    path: tests-beta
+    title: Runtime Use of Content Provider Access APIs in WebViews
+    category: MASVS-PLATFORM
+    weakness: MASWE-0069
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0252:
+    path: tests-beta
+    title: References to Local File Access in WebViews
+    category: MASVS-PLATFORM
+    weakness: MASWE-0069
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0253:
+    path: tests-beta
+    title: Runtime Use of Local File Access APIs in WebViews
+    category: MASVS-PLATFORM
+    weakness: MASWE-0069
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0254:
+    path: tests-beta
+    title: Dangerous App Permissions
+    category: MASVS-PRIVACY
+    weakness: MASWE-0117
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0255:
+    path: tests-beta
+    title: Permission Requests Not Minimized
+    category: MASVS-PRIVACY
+    weakness: MASWE-0117
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0256:
+    path: tests-beta
+    title: Missing Permission Rationale
+    category: MASVS-PRIVACY
+    weakness: MASWE-0117
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0257:
+    path: tests-beta
+    title: Not Resetting Unused Permissions
+    category: MASVS-PRIVACY
+    weakness: MASWE-0117
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0258:
+    path: tests-beta
+    title: References to Keyboard Caching Attributes in UI Elements
+    category: MASVS-PLATFORM
+    weakness: MASWE-0053
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0262:
+    path: tests-beta
+    title: References to Backup Configurations Not Excluding Sensitive Data
+    category: MASVS-STORAGE
+    weakness: MASWE-0004
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0263:
+    path: tests-beta
+    title: Logging of StrictMode Violations
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0094
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0264:
+    path: tests-beta
+    title: Runtime Use of StrictMode APIs
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0094
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0265:
+    path: tests-beta
+    title: References to StrictMode APIs
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0094
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0272:
+    path: tests-beta
+    title: Identify Dependencies with Known Vulnerabilities in the Android Project
+    category: MASVS-CODE
+    weakness: MASWE-0076
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0274:
+    path: tests-beta
+    title: Dependencies with Known Vulnerabilities in the App's SBOM
+    category: MASVS-CODE
+    weakness: MASWE-0076
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0282:
+    path: tests-beta
+    title: Unsafe Custom Trust Evaluation
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0283:
+    path: tests-beta
+    title: Incorrect Implementation of Server Hostname Verification
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0284:
+    path: tests-beta
+    title: Incorrect SSL Error Handling in WebViews
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0285:
+    path: tests-beta
+    title: Outdated Android Version Allowing Trust in User-Provided CAs
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0286:
+    path: tests-beta
+    title: Network Security Configuration Allowing Trust in User-Provided CAs
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0287:
+    path: tests-beta
+    title: Runtime Storage of Unencrypted Data via the SharedPreferences API
+    category: MASVS-STORAGE
+    weakness: MASWE-0006
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0288:
+    path: tests-beta
+    title: Debugging Symbols in Native Binaries
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0093
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0289:
+    path: tests-beta
+    title: Runtime Verification of Sensitive Content Exposure in Screenshots During
+      App Backgrounding
+    category: MASVS-PLATFORM
+    weakness: MASWE-0055
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0291:
+    path: tests-beta
+    title: References to Screen Capturing Prevention APIs
+    category: MASVS-PLATFORM
+    weakness: MASWE-0055
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0292:
+    path: tests-beta
+    title: '`setRecentsScreenshotEnabled` Not Used to Prevent Screenshots When Backgrounded'
+    category: MASVS-PLATFORM
+    weakness: MASWE-0055
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0293:
+    path: tests-beta
+    title: '`setSecure` Not Used to Prevent Screenshots in SurfaceViews'
+    category: MASVS-PLATFORM
+    weakness: MASWE-0055
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0294:
+    path: tests-beta
+    title: '`SecureOn` Not Used to Prevent Screenshots in Compose Dialogs'
+    category: MASVS-PLATFORM
+    weakness: MASWE-0055
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0295:
+    path: tests-beta
+    title: GMS Security Provider Not Updated
+    category: MASVS-NETWORK
+    weakness: MASWE-0052
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0304:
+    path: tests-beta
+    title: References to Sensitive Data Unencrypted via Android Room Database
+    category: MASVS-STORAGE
+    weakness: MASWE-0006
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0305:
+    path: tests-beta
+    title: Sensitive Data Stored Unencrypted via DataStore
+    category: MASVS-STORAGE
+    weakness: MASWE-0006
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0306:
+    path: tests-beta
+    title: References to Sensitive Data Stored Unencrypted via Android Room DB
+    category: MASVS-STORAGE
+    weakness: MASWE-0006
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0307:
+    path: tests-beta
+    title: References to Asymmetric Key Pairs Used For Multiple Purposes
+    category: MASVS-CRYPTO
+    weakness: MASWE-0012
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0308:
+    path: tests-beta
+    title: Runtime Use of Asymmetric Key Pairs Used For Multiple Purposes
+    category: MASVS-CRYPTO
+    weakness: MASWE-0012
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0309:
+    path: tests-beta
+    title: References to Reused Initialization Vectors in Symmetric Encryption
+    category: MASVS-CRYPTO
+    weakness: MASWE-0022
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0310:
+    path: tests-beta
+    title: Runtime Use of Reused Initialization Vectors in Symmetric Encryption
+    category: MASVS-CRYPTO
+    weakness: MASWE-0022
+    masvs_v2_id: []
+    status: placeholder
+  MASTG-TEST-0312:
+    path: tests-beta
+    title: References to Explicit Security Provider in Cryptographic APIs
+    category: MASVS-CRYPTO
+    weakness: MASWE-0020
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0315:
+    path: tests-beta
+    title: Sensitive Data Exposed via Notifications
+    category: MASVS-PLATFORM
+    weakness: MASWE-0054
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0316:
+    path: tests-beta
+    title: App Exposing User Authentication Data in Text Input Fields
+    category: MASVS-PLATFORM
+    weakness: MASWE-0053
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0318:
+    path: tests-beta
+    title: References to SDK APIs Known to Handle Sensitive User Data
+    category: MASVS-PRIVACY
+    weakness: MASWE-0112
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0319:
+    path: tests-beta
+    title: Runtime Use of SDK APIs Known to Handle Sensitive User Data
+    category: MASVS-PRIVACY
+    weakness: MASWE-0112
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0320:
+    path: tests-beta
+    title: WebViews Not Cleaning Up Sensitive Data
+    category: MASVS-PLATFORM
+    weakness: MASWE-0118
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0324:
+    path: tests-beta
+    title: References to Root Detection Mechanisms
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0097
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0325:
+    path: tests-beta
+    title: Runtime Use of Root Detection Techniques
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0097
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0326:
+    path: tests-beta
+    title: References to APIs Allowing Fallback to Non-Biometric Authentication
+    category: MASVS-AUTH
+    weakness: MASWE-0045
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0327:
+    path: tests-beta
+    title: References to APIs for Event-Bound Biometric Authentication
+    category: MASVS-AUTH
+    weakness: MASWE-0044
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0328:
+    path: tests-beta
+    title: References to APIs Detecting Biometric Enrollment Changes
+    category: MASVS-AUTH
+    weakness: MASWE-0046
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0329:
+    path: tests-beta
+    title: References to APIs Enforcing Authentication without Explicit User Action
+    category: MASVS-AUTH
+    weakness: MASWE-0044
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0330:
+    path: tests-beta
+    title: References to APIs for Keys used in Biometric Authentication with Extended
+      Validity Duration
+    category: MASVS-AUTH
+    weakness: MASWE-0044
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0334:
+    path: tests-beta
+    title: Native Code Exposed Through WebViews
+    category: MASVS-PLATFORM
+    weakness: MASWE-0069
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0337:
+    path: tests-beta
+    title: References to Object Deserialization of Untrusted Data
+    category: MASVS-CODE
+    weakness: MASWE-0088
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0338:
+    path: tests-beta
+    title: References to Storage Integrity Check APIs
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0105
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0339:
+    path: tests-beta
+    title: SQL Injection in Content Providers
+    category: MASVS-CODE
+    weakness: MASWE-0086
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0340:
+    path: tests-beta
+    title: References to Overlay Attack Protections
+    category: MASVS-PLATFORM
+    weakness: MASWE-0053
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0341:
+    path: tests-beta
+    title: Runtime Use of Hook Detection Techniques
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0107
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0350:
+    path: tests-beta
+    title: Runtime Use of Broken Symmetric Encryption Modes
+    category: MASVS-CRYPTO
+    weakness: MASWE-0020
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0351:
+    path: tests-beta
+    title: Runtime Use of Emulator Detection Techniques
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0099
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0352:
+    path: tests-beta
+    title: References to Debugging Detection APIs
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0101
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0353:
+    path: tests-beta
+    title: Runtime Use of Debugging Detection APIs
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0101
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0355:
+    path: tests-beta
+    title: References to Unauthorized Database Access through Content Providers
+    category: MASVS-PLATFORM
+    weakness: MASWE-0064
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0356:
+    path: tests-beta
+    title: Runtime Verification of Unauthorized Database Access through Content Providers
+    category: MASVS-PLATFORM
+    weakness: MASWE-0064
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0357:
+    path: tests-beta
+    title: References to Oversharing of File-Based Content Providers
+    category: MASVS-PLATFORM
+    weakness: MASWE-0064
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0364:
+    path: tests-beta
+    title: Exported And Unprotected Activities That Expose Sensitive Functionality
+    category: MASVS-PLATFORM
+    weakness: MASWE-0119
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0365:
+    path: tests-beta
+    title: Exported And Unprotected Services That Expose Sensitive Functionality
+    category: MASVS-PLATFORM
+    weakness: MASWE-0062
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0366:
+    path: tests-beta
+    title: Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality
+    category: MASVS-PLATFORM
+    weakness: MASWE-0063
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0368:
+    path: tests-beta
+    title: Insufficient Obfuscation of Security-Relevant Java/Kotlin Code
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0089
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0369:
+    path: tests-beta
+    title: Insufficient Obfuscation of Security-Relevant Native Code
+    category: MASVS-RESILIENCE
+    weakness: MASWE-0089
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0372:
+    path: tests-beta
+    title: Implicit Intents Used for Internal App Communication
+    category: MASVS-CODE
+    weakness: MASWE-0066
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0374:
+    path: tests-beta
+    title: References to Implicit Intents Carrying Sensitive Extras
+    category: MASVS-CODE
+    weakness: MASWE-0066
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0375:
+    path: tests-beta
+    title: Missing Validation of Data Returned from Implicit Intents
+    category: MASVS-CODE
+    weakness: MASWE-0083
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0381:
+    path: tests-beta
+    title: References to Insecure PendingIntent Creation
+    category: MASVS-PLATFORM
+    weakness: MASWE-0066
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0382:
+    path: tests-beta
+    title: Runtime Use of Enforced Updating APIs
+    category: MASVS-CODE
+    weakness: MASWE-0075
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0392:
+    path: tests-beta
+    title: References to Enforced Updating APIs
+    category: MASVS-CODE
+    weakness: MASWE-0075
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0393:
+    path: tests-beta
+    title: Use of Unverified App Links
+    category: MASVS-PLATFORM
+    weakness: MASWE-0058
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0394:
+    path: tests-beta
+    title: Missing Input Validation in Custom URL Scheme Handlers
+    category: MASVS-PLATFORM
+    weakness: MASWE-0058
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0398:
+    path: tests-beta
+    title: References to WebViewClient URL Loading Handlers
+    category: MASVS-CODE
+    weakness: MASWE-0071
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0399:
+    path: tests-beta
+    title: SafeBrowsing Disabled
+    category: MASVS-CODE
+    weakness: MASWE-0071
+    masvs_v2_id: []
+    status: active
+  MASTG-TEST-0400:
+    path: tests-beta
+    title: Runtime Use of WebViewClient URL Loading Handlers
+    category: MASVS-CODE
+    weakness: MASWE-0071
+    masvs_v2_id: []
+    status: active

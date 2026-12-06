@@ -1,0 +1,108 @@
+# MASVS v2 coverage matrix (versions pinned in matrix/PINNED.yml).
+# status: pending = planned, not yet tested | tested | not-testable (reason required)
+# tests: ACTIVE Android MASTG test IDs from matrix/pinned_ids.yml, in the same MASVS category as the control.
+# Pre-registered scoping decisions; results are filled in as phases complete.
+# UnCrackable L1-L3 are reverse-engineering challenges: they map to RESILIENCE only and get "solved by method X", not CVSS.
+controls:
+  MASVS-STORAGE-1:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0200, MASTG-TEST-0201, MASTG-TEST-0202, MASTG-TEST-0207, MASTG-TEST-0287]
+  MASVS-STORAGE-2:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0203, MASTG-TEST-0231, MASTG-TEST-0216, MASTG-TEST-0262]
+  MASVS-CRYPTO-1:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0204, MASTG-TEST-0205, MASTG-TEST-0208, MASTG-TEST-0221, MASTG-TEST-0232, MASTG-TEST-0350]
+  MASVS-CRYPTO-2:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0212, MASTG-TEST-0307, MASTG-TEST-0308, MASTG-TEST-0312]
+  MASVS-AUTH-1:
+    status: not-testable
+    reason: Remote authentication/authorization needs a running backend (InsecureBankv2's AndroLabServer is not deployed in this assessment) and the pinned MASTG release has no active Android test for it.
+    apps: []
+    tests: []
+  MASVS-AUTH-2:
+    status: pending
+    apps: [insecurebankv2]
+    tests: [MASTG-TEST-0326, MASTG-TEST-0327, MASTG-TEST-0328, MASTG-TEST-0329, MASTG-TEST-0330]
+  MASVS-AUTH-3:
+    status: not-testable
+    reason: Step-up authentication for sensitive operations needs a real backend flow; the training apps have none we run.
+    apps: []
+    tests: []
+  MASVS-NETWORK-1:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0217, MASTG-TEST-0218, MASTG-TEST-0233, MASTG-TEST-0235, MASTG-TEST-0236, MASTG-TEST-0282, MASTG-TEST-0283, MASTG-TEST-0284, MASTG-TEST-0285, MASTG-TEST-0286]
+  MASVS-NETWORK-2:
+    status: pending
+    apps: [insecurebankv2]
+    tests: [MASTG-TEST-0242, MASTG-TEST-0243, MASTG-TEST-0244]
+  MASVS-PLATFORM-1:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0355, MASTG-TEST-0356, MASTG-TEST-0357, MASTG-TEST-0364, MASTG-TEST-0365, MASTG-TEST-0366, MASTG-TEST-0381, MASTG-TEST-0393, MASTG-TEST-0394]
+  MASVS-PLATFORM-2:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0250, MASTG-TEST-0251, MASTG-TEST-0252, MASTG-TEST-0253, MASTG-TEST-0320, MASTG-TEST-0334]
+  MASVS-PLATFORM-3:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0258, MASTG-TEST-0289, MASTG-TEST-0291, MASTG-TEST-0315, MASTG-TEST-0316, MASTG-TEST-0340]
+  MASVS-CODE-1:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0245]
+  MASVS-CODE-2:
+    status: not-testable
+    reason: Enforced app updates (e.g. Play in-app updates) only exist for store-distributed apps; the training apps are sideloaded.
+    apps: []
+    tests: []
+  MASVS-CODE-3:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0272, MASTG-TEST-0274]
+  MASVS-CODE-4:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0337, MASTG-TEST-0339, MASTG-TEST-0372, MASTG-TEST-0374, MASTG-TEST-0375, MASTG-TEST-0398, MASTG-TEST-0399, MASTG-TEST-0400]
+  MASVS-RESILIENCE-1:
+    status: pending
+    apps: [uncrackable-l1, uncrackable-l2, uncrackable-l3]
+    tests: [MASTG-TEST-0324, MASTG-TEST-0325, MASTG-TEST-0351]
+  MASVS-RESILIENCE-2:
+    status: pending
+    apps: [uncrackable-l1, uncrackable-l2, uncrackable-l3]
+    tests: [MASTG-TEST-0224, MASTG-TEST-0225, MASTG-TEST-0338]
+  MASVS-RESILIENCE-3:
+    status: pending
+    apps: [uncrackable-l1, uncrackable-l2, uncrackable-l3]
+    tests: [MASTG-TEST-0288, MASTG-TEST-0368, MASTG-TEST-0369]
+  MASVS-RESILIENCE-4:
+    status: pending
+    apps: [uncrackable-l1, uncrackable-l2, uncrackable-l3]
+    tests: [MASTG-TEST-0226, MASTG-TEST-0227, MASTG-TEST-0341, MASTG-TEST-0352, MASTG-TEST-0353]
+  MASVS-PRIVACY-1:
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0254]
+  MASVS-PRIVACY-2:
+    status: not-testable
+    reason: User-identification and data-minimisation claims need a production app with real user data and declared practices; training apps have neither.
+    apps: []
+    tests: []
+  MASVS-PRIVACY-3:
+    status: not-testable
+    reason: Transparency about data collection is judged against a privacy policy / store data-safety declaration; the training apps ship none.
+    apps: []
+    tests: []
+  MASVS-PRIVACY-4:
+    status: not-testable
+    reason: User control over data (consent, deletion) is a product feature set that the training apps do not implement.
+    apps: []
+    tests: []

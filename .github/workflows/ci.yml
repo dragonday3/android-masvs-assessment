@@ -10,6 +10,11 @@ jobs:
       - name: No app binaries tracked
         run: |
           if git ls-files | grep -Ei '\.(apk|ipa|dex|aab)$'; then echo "binary tracked"; exit 1; fi
+      - name: MASVS/MASTG matrix validates against pinned IDs
+        run: |
+          pip install pyyaml
+          python scripts/validate_matrix.py
+          python scripts/test_validate_matrix.py
       - name: Pinned hashes download and verify
         run: |
           pip install pyyaml

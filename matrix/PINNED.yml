@@ -1,0 +1,9 @@
+# Exact upstream versions the matrix is validated against (IDs changed across 2024-2025 refactors).
+masvs:
+  version: v2.1.0
+  repo: https://github.com/OWASP/masvs
+  commit: 8e133d09f4140518ed04cc254b18be9ff4990ffc   # tag v2.1.0
+mastg:
+  version: v2.0.0
+  repo: https://github.com/OWASP/mastg
+  commit: 990472dbcffe126f5556045d60270c4ffdfdde72   # tag v2.0.0
