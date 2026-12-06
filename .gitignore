@@ -1,0 +1,20 @@
+# binaries: never redistributed (see DATA/LICENSES.md, scripts/fetch_apps.py)
+artifacts/
+*.apk
+*.ipa
+*.dex
+*.aab
+# internal / local only
+CLAUDE.md
+CLAUDE.local.md
+PLAN_*.md
+HANDOFF.md
+graphify-out/
+.claude/
+.env
+__pycache__/
+*.pyc
+# analysis scratch output
+decompiled/
+jadx-out/
+apktool-out/

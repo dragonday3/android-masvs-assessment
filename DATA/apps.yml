@@ -1,0 +1,54 @@
+# Pinned training-app sources. Binaries are NOT committed; scripts/fetch_apps.py downloads and verifies them.
+# Pins are git commit SHAs of the upstream repo, so the URL is immutable.
+apps:
+  - id: insecurebankv2
+    name: InsecureBankv2
+    kind: vulnerable-app
+    upstream: https://github.com/dineshshetty/Android-InsecureBankv2
+    commit: 3c8cc3a3ce45ed56d0f58f236b541b41f992e51f
+    url: https://raw.githubusercontent.com/dineshshetty/Android-InsecureBankv2/3c8cc3a3ce45ed56d0f58f236b541b41f992e51f/InsecureBankv2.apk
+    file: InsecureBankv2.apk
+    sha256: b18af2a0e44d7634bbcdf93664d9c78a2695e050393fcfbb5e8b91f902d194a4
+    licence: MIT
+  - id: diva
+    name: DIVA (Damn Insecure and Vulnerable App)
+    kind: vulnerable-app
+    upstream: https://github.com/payatu/diva-android
+    commit: 2bb63b531ba66c22563ac0911973389e2a0cb723
+    url: null   # upstream ships source only; no prebuilt APK at the pinned commit
+    file: diva.apk
+    sha256: null   # pinned in Phase 3 after building from source at the commit above (builds may not be byte-reproducible; record the build env)
+    licence: GPL-3.0
+  - id: uncrackable-l1
+    name: MASTG UnCrackable App for Android Level 1
+    kind: crackme
+    upstream: https://github.com/OWASP/mastg
+    commit: 6ebc1aa2b280bffbf5832e0849f079ce44146b6e
+    url: https://raw.githubusercontent.com/OWASP/mastg/6ebc1aa2b280bffbf5832e0849f079ce44146b6e/Crackmes/Android/Level_01/UnCrackable-Level1.apk
+    file: UnCrackable-Level1.apk
+    sha256: 1da8bf57d266109f9a07c01bf7111a1975ce01f190b9d914bcd3ae3dbef96f21
+    licence: CC-BY-SA-4.0 (repo licence; confirm crackmes folder notice)
+  - id: uncrackable-l2
+    name: MASTG UnCrackable App for Android Level 2
+    kind: crackme
+    upstream: https://github.com/OWASP/mastg
+    commit: 6ebc1aa2b280bffbf5832e0849f079ce44146b6e
+    url: https://raw.githubusercontent.com/OWASP/mastg/6ebc1aa2b280bffbf5832e0849f079ce44146b6e/Crackmes/Android/Level_02/UnCrackable-Level2.apk
+    file: UnCrackable-Level2.apk
+    sha256: 4c7980ef1f6cc29508f38417c2a5b5b7721eeb4a3d7f00a0c1a08f5192fa6ddd
+    licence: CC-BY-SA-4.0 (repo licence; confirm crackmes folder notice)
+  - id: uncrackable-l3
+    name: MASTG UnCrackable App for Android Level 3
+    kind: crackme
+    upstream: https://github.com/OWASP/mastg
+    commit: 6ebc1aa2b280bffbf5832e0849f079ce44146b6e
+    url: https://raw.githubusercontent.com/OWASP/mastg/6ebc1aa2b280bffbf5832e0849f079ce44146b6e/Crackmes/Android/Level_03/UnCrackable-Level3.apk
+    file: UnCrackable-Level3.apk
+    sha256: 6827f776b7d2844342711be6f13695ae8d1a5f209fc0072dbaf8b85e2fcff4b7
+    licence: CC-BY-SA-4.0 (repo licence; confirm crackmes folder notice)
+deferred:
+  - id: dvia-v2
+    name: DVIA-v2 (iOS)
+    upstream: https://github.com/prateek147/DVIA-v2
+    licence: MIT
+    reason: iOS work deferred by user (no iPhone yet); to be planned later
