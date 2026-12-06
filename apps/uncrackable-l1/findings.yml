@@ -1,0 +1,62 @@
+app: uncrackable-l1
+analysis:
+  type: static
+  date: 2026-12-06
+  tools: {jadx: 1.5.7, apktool: 3.0.3}
+  mobsf: "not used: Docker not running, ~2.7 GB RAM free"
+  evidence_base: "D:/Kairu/mobile-tools/out/l1 (jadx/sources, apktool/); file:line below is relative to it"
+  limits:
+    - "static only; app not run, no emulator, no Frida"
+    - "L1 has no native library (no apktool/lib directory); only app-package classes sg.vantagepoint.* reviewed in depth, support libs not reviewed"
+outcome: "solved statically by decrypting the hard-coded AES-128-ECB ciphertext with the hard-coded key"
+outcome_detail: >
+  Secret recovered statically: "I want to believe".
+  Method: uncrackable1/a.java:12 holds the key as hex "8d127684cbc37c17616d806cf50473cc" (hex-decoded by a.b(), a.java:17-24)
+  and the ciphertext as Base64 "5UJiFctbmgbDoLXmpL12mkno8HT4Lv8dlat8FxR2GOc=". a/a.java:11-14 does
+  Cipher.getInstance("AES") (JCE default = AES/ECB/PKCS5Padding) in decrypt mode (init(2,...)). Decrypting the 32 bytes with
+  Python cryptography yields "I want to believe" followed by 15 bytes of 0x0f padding (PKCS padding). MainActivity.verify
+  (MainActivity.java:45) compares the user input with new String(plaintext) via String.equals (a.java:16).
+  The root/debuggable checks at MainActivity.java:31-37 do not gate this value; they are irrelevant to static recovery.
+dynamic_confirmation: pending (phase 8, operator)
+prereg_results:
+  - expected_class: "Secret string recovered from the app (documented objective)"
+    result: found
+    ref: "l1/jadx/sources/sg/vantagepoint/uncrackable1/a.java:12; l1/jadx/sources/sg/vantagepoint/a/a.java:11-14; secret: I want to believe"
+  - expected_class: "Root / environment checks present (AI-prior hypothesis)"
+    result: found
+    ref: "l1/jadx/sources/sg/vantagepoint/uncrackable1/MainActivity.java:31 calling a/c.java:9-14 (su in PATH), c.java:17-19 (Build.TAGS test-keys), c.java:22-29 (7 known su/superuser paths)"
+  - expected_class: "Debugger / dynamic-analysis detection present (AI-prior hypothesis)"
+    result: found
+    ref: "l1/jadx/sources/sg/vantagepoint/uncrackable1/MainActivity.java:34 calling a/b.java:8 (ApplicationInfo.flags & 2, i.e. FLAG_DEBUGGABLE). Narrow: only the debuggable-flag check; no isDebuggerConnected, no tracer/ptrace, no Frida/hook or emulator detection (no native lib)"
+protections_observed:
+  - title: "Root detection (su in PATH, test-keys build tag, known su file paths); shows dialog then System.exit on OK"
+    masvs: MASVS-RESILIENCE-1
+    mastg: MASTG-TEST-0324
+    evidence:
+      - "l1/jadx/sources/sg/vantagepoint/uncrackable1/MainActivity.java:31-33"
+      - "l1/jadx/sources/sg/vantagepoint/a/c.java:9-29"
+      - "l1/jadx/sources/sg/vantagepoint/uncrackable1/MainActivity.java:15-27"
+    bypass_hint_for_dynamic_phase: "Hook sg.vantagepoint.a.c.a/b/c to return false (or hook System.exit); on a non-rooted stock-keys device the checks do not fire."
+  - title: "Debuggable-flag check (refuses to run if android:debuggable is set); manifest itself is not debuggable"
+    masvs: MASVS-RESILIENCE-4
+    mastg: MASTG-TEST-0352
+    evidence:
+      - "l1/jadx/sources/sg/vantagepoint/uncrackable1/MainActivity.java:34-36"
+      - "l1/jadx/sources/sg/vantagepoint/a/b.java:8"
+      - "l1/apktool/AndroidManifest.xml:3 (no android:debuggable attribute)"
+    bypass_hint_for_dynamic_phase: "Hook sg.vantagepoint.a.b.a to return false when attaching/repackaging; not needed for Frida attach on an unmodified APK."
+  - title: "Light name obfuscation only (classes/methods renamed a/b/c); key and ciphertext remain constants in the dex"
+    masvs: MASVS-RESILIENCE-3
+    mastg: MASTG-TEST-0368
+    evidence:
+      - "l1/jadx/sources/sg/vantagepoint/uncrackable1/a.java:12"
+      - "l1/jadx/sources/sg/vantagepoint/a/a.java:1-15"
+    bypass_hint_for_dynamic_phase: "None needed: secret recovered statically. Dynamic confirmation can hook sg.vantagepoint.a.a.a to print the plaintext."
+extras:
+  - title: "Hard-coded AES key and ciphertext in code; weak mode (Cipher.getInstance(\"AES\") defaults to ECB)"
+    triage: true-positive
+    evidence: ["l1/jadx/sources/sg/vantagepoint/uncrackable1/a.java:12", "l1/jadx/sources/sg/vantagepoint/a/a.java:11-12"]
+  - title: "android:allowBackup=\"true\" in manifest"
+    triage: false-positive
+    evidence: ["l1/apktool/AndroidManifest.xml:3"]
+    note: "flag is set but the app stores no data; not exploitable here, and not a crackme objective"

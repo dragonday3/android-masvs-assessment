@@ -1,0 +1,399 @@
+app: diva
+analysis:
+  type: static source review (no APK built)
+  date: '2026-12-06'
+  commit: 2bb63b531ba66c22563ac0911973389e2a0cb723
+  tools:
+  - git
+  - manual review
+  mobsf: 'not used: Docker not running, ~2.7 GB RAM free; no APK built'
+  scoring_context: CVSS v4.0 vectors are rough, local-attacker, deliberately vulnerable training app;
+    a script computes scores.
+  source_checkout: D:\Kairu\mobile-tools\diva-src
+  limits:
+  - source review only
+  - not confirmed at runtime
+  - APK not built or hash-pinned yet
+  - native code reviewed as C source only
+prereg_results:
+- expected_class: 1. Insecure Logging
+  result: found
+  ref: DV-01
+- expected_class: 2. Hardcoding Issues - Part 1
+  result: found
+  ref: DV-02
+- expected_class: 3. Insecure Data Storage - Part 1
+  result: found
+  ref: DV-03
+- expected_class: 4. Insecure Data Storage - Part 2
+  result: found
+  ref: DV-04
+- expected_class: 5. Insecure Data Storage - Part 3
+  result: found
+  ref: DV-05
+- expected_class: 6. Insecure Data Storage - Part 4
+  result: found
+  ref: DV-06
+- expected_class: 7. Input Validation Issues - Part 1
+  result: found
+  ref: DV-07
+- expected_class: 8. Input Validation Issues - Part 2
+  result: found
+  ref: DV-08
+- expected_class: 9. Access Control Issues - Part 1
+  result: found
+  ref: DV-09
+- expected_class: 10. Access Control Issues - Part 2
+  result: found
+  ref: DV-10
+- expected_class: 11. Access Control Issues - Part 3
+  result: found
+  ref: DV-11
+- expected_class: 12. Hardcoding Issues - Part 2
+  result: found
+  ref: 'DV-12 (native C, not Java: Hardcode2Activity delegates to libdivajni)'
+- expected_class: 13. Input Validation Issues - Part 3
+  result: found
+  ref: DV-13 (native C buffer overflow; exploitability pending dynamic)
+findings:
+- id: DV-01
+  title: Credit card number written to logcat on error
+  masvs: MASVS-STORAGE-2
+  mastg: MASTG-TEST-0231
+  prereg_class: 1. Insecure Logging
+  triage: expected
+  evidence:
+  - 'app/src/main/java/jakhar/aseem/diva/LogActivity.java:56 Log.e("diva-log", "...credit card: " + cctxt.getText().toString())'
+  - app/src/main/java/jakhar/aseem/diva/LogActivity.java:61-65 processCC always throws RuntimeException,
+    so the log line is always reached
+  poc_static: The card number typed by the user is concatenated into an error-level log message on every
+    checkout attempt. Readable via logcat by adb (and by apps with READ_LOGS on old Android).
+  fix: Never log user-entered payment data; log a correlation id only; strip logging in release builds.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 6.8
+  severity: Medium
+- id: DV-02
+  title: Vendor access key hardcoded in Java and compared in cleartext
+  masvs: MASVS-CRYPTO-2
+  mastg: MASTG-TEST-0212
+  prereg_class: 2. Hardcoding Issues - Part 1
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/HardcodeActivity.java:50 .equals("vendorsecretkey")
+  poc_static: The secret is a string literal in classes.dex; any decompile recovers it. Also see mapping_corrections
+    (this is a hardcoded credential, not a cryptographic key).
+  fix: Do not embed secrets in the client; validate server-side or use per-user provisioned credentials.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-03
+  title: Third-party credentials saved in plaintext SharedPreferences
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0287
+  prereg_class: 3. Insecure Data Storage - Part 1
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage1Activity.java:51-58 putString("user"), putString("password")
+    into default SharedPreferences, commit()
+  - app/src/main/AndroidManifest.xml:10 allowBackup=true (data also leaves device via adb backup on API<31
+    / cloud backup)
+  poc_static: Credentials land unencrypted in the app's shared_prefs XML file. Not readable by other apps
+    on a stock device; readable with root, adb backup (allowBackup=true) or a device image.
+  fix: Do not store third-party passwords; if required use EncryptedSharedPreferences/Keystore-backed
+    storage.
+  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-04
+  title: Third-party credentials saved in plaintext SQLite database (via string-concatenated INSERT)
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0207
+  prereg_class: 4. Insecure Data Storage - Part 2
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage2Activity.java:53 openOrCreateDatabase("ids2",
+    MODE_PRIVATE, null) (no encryption)
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage2Activity.java:67 execSQL("INSERT ... VALUES
+    ('"+usr+"', '"+pwd+"')") plaintext password column, concatenated input
+  poc_static: Password stored cleartext in databases/ids2. Same access caveats as DV-03. The concatenated
+    INSERT is also injectable (self-injection only, low impact).
+  fix: Encrypt (SQLCipher/Keystore) or do not persist; use bound parameters.
+  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-05
+  title: Credentials written to a temp file in the app data directory
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0207
+  prereg_class: 5. Insecure Data Storage - Part 3
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage3Activity.java:58 dataDir
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage3Activity.java:61-65 createTempFile("uinfo","tmp",ddir);
+    FileWriter writes user:password, file never deleted
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage3Activity.java:62 setReadable(true) is owner-only
+    by default (ownerOnly=true), so it does not widen access
+  poc_static: Plaintext user:password persists in /data/data/jakhar.aseem.diva/uinfo*tmp. Protected by
+    the app sandbox only; same exposure class as DV-03. Real severity is lower than the challenge suggests;
+    runtime check of file mode needed.
+  fix: Do not persist credentials in files; delete temp files; use encrypted storage if persistence is
+    required.
+  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-06
+  title: Credentials written to world-readable external storage (/sdcard/.uinfo.txt)
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0200
+  prereg_class: 6. Insecure Data Storage - Part 4
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage4Activity.java:57 Environment.getExternalStorageDirectory()
+  - app/src/main/java/jakhar/aseem/diva/InsecureDataStorage4Activity.java:60-64 writes /.uinfo.txt with
+    user:password
+  - app/src/main/AndroidManifest.xml:5-6 WRITE/READ_EXTERNAL_STORAGE
+  poc_static: Any app holding READ_EXTERNAL_STORAGE (and any user/PC over MTP) can read the file on Android
+    <=9 style shared storage. On Android 10+ scoped storage with targetSdk 23 uses legacy semantics, so
+    exposure depends on the test device OS; confirm at runtime.
+  fix: Use app-private storage; never write credentials to shared storage.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 6.8
+  severity: Medium
+- id: DV-07
+  title: SQL injection in user search (string-concatenated rawQuery)
+  masvs: MASVS-CODE-4
+  prereg_class: 7. Input Validation Issues - Part 1
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/SQLInjectionActivity.java:70 rawQuery("SELECT * FROM sqliuser
+    WHERE user = '" + srchtxt.getText() + "'", null)
+  - app/src/main/java/jakhar/aseem/diva/SQLInjectionActivity.java:54-56 table holds passwords and credit_card
+    values; line 76 prints all columns
+  poc_static: A quote-breaking search string returns every row including passwords and card numbers. Input
+    is typed by the local user into their own app, so impact is limited to training value.
+  fix: Use selectionArgs / bound parameters; allowlist input.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-08
+  title: WebView with JavaScript enabled loads any user-supplied URI (file://, javascript:, http)
+  masvs: MASVS-CODE-4
+  prereg_class: 8. Input Validation Issues - Part 2
+  triage: expected
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/InputValidation2URISchemeActivity.java:50 setJavaScriptEnabled(true)
+  - app/src/main/java/jakhar/aseem/diva/InputValidation2URISchemeActivity.java:58 wview.loadUrl(uriText.getText().toString())
+    with no scheme/host validation
+  - app/src/main/AndroidManifest.xml:53-56 activity not exported (no intent-filter), input is typed UI
+    only
+  poc_static: No scheme allowlist, so file:///data/data/jakhar.aseem.diva/... paths can be loaded (file
+    access defaults to allowed for targetSdk 23, app/build.gradle) and JS runs in that origin. Input comes
+    only from the on-screen field.
+  fix: Allowlist https and known hosts; disable file access (setAllowFileAccess(false)); keep JS off unless
+    needed.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 4.6
+  severity: Medium
+- id: DV-09
+  title: API credentials activity reachable by any app via implicit intent action
+  masvs: MASVS-PLATFORM-1
+  mastg: MASTG-TEST-0364
+  prereg_class: 9. Access Control Issues - Part 1
+  triage: expected
+  evidence:
+  - app/src/main/AndroidManifest.xml:61-69 APICredsActivity has intent-filter (action jakhar.aseem.diva.action.VIEW_CREDS)
+    so it is implicitly exported, no permission
+  - app/src/main/java/jakhar/aseem/diva/APICredsActivity.java:47 hardcoded API key/user/password displayed
+  poc_static: Any app or adb (am start -a jakhar.aseem.diva.action.VIEW_CREDS) opens the screen directly,
+    bypassing MainActivity. The credentials are also hardcoded in the client.
+  fix: android:exported=false, remove the intent-filter, or guard with a signature permission; do not
+    embed credentials.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-10
+  title: PIN check bypass by intent extra on exported activity
+  masvs: MASVS-PLATFORM-1
+  mastg: MASTG-TEST-0364
+  prereg_class: 10. Access Control Issues - Part 2
+  triage: expected
+  evidence:
+  - app/src/main/AndroidManifest.xml:74-82 APICreds2Activity exported via intent-filter VIEW_CREDS2
+  - app/src/main/java/jakhar/aseem/diva/APICreds2Activity.java:54-56 getBooleanExtra("check_pin", true);
+    if false the credentials are shown
+  - app/src/main/res/values/strings.xml:12 chk_pin = check_pin
+  - app/src/main/java/jakhar/aseem/diva/APICreds2Activity.java:70-76 viewCreds never validates a PIN at
+    all
+  poc_static: The caller controls whether the PIN gate applies; sending the action with extra check_pin=false
+    shows the second set of credentials with no PIN.
+  fix: Do not trust caller-supplied flags for authorization; export=false or enforce the check inside
+    the component against server/local state.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-11
+  title: Exported, unprotected NotesProvider exposes the PIN-protected private notes
+  masvs: MASVS-PLATFORM-1
+  mastg: MASTG-TEST-0355
+  prereg_class: 11. Access Control Issues - Part 3
+  triage: expected
+  evidence:
+  - app/src/main/AndroidManifest.xml:84-89 provider exported=true, no readPermission/writePermission/grantUriPermissions
+    limits
+  - app/src/main/java/jakhar/aseem/diva/NotesProvider.java:71-72 authority and content://.../notes URI;
+    query/insert/update/delete at 107-217 have no caller check
+  - app/src/main/java/jakhar/aseem/diva/AccessControl3NotesActivity.java:64-67 PIN is checked only in
+    the UI before the same provider is queried
+  poc_static: Any app or adb (content query --uri content://jakhar.aseem.diva.provider.notesprovider/notes)
+    reads, and can modify or delete, the notes without the PIN.
+  fix: exported=false or protect with a signature-level permission; enforce authorization in the provider.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-12
+  title: Native vendor key hardcoded in libdivajni.so (plain string, prefix-compared)
+  masvs: MASVS-CRYPTO-2
+  mastg: MASTG-TEST-0212
+  prereg_class: 12. Hardcoding Issues - Part 2
+  triage: expected
+  evidence:
+  - 'app/src/main/jni/divajni.c:37 #define VENDORKEY "olsdfgad;lh"'
+  - app/src/main/jni/divajni.c:52 strncmp(VENDORKEY, key, strlen(VENDORKEY)) (compares only the first
+    11 bytes, so any input beginning with the key passes)
+  - app/src/main/java/jakhar/aseem/diva/Hardcode2Activity.java:55 djni.access(...) != 0; DivaJni.java:47
+    native declaration
+  poc_static: 'The key sits as a literal in .rodata of the shared library, recoverable with strings/Ghidra.
+    Java vs native decision for the PREREG method: it is native (decided here). Not confirmed against
+    a built binary; compiler could in principle fold or alter the literal, but a plain literal comparison
+    is expected to stay as a string.'
+  fix: Do not ship secrets in native code either; verify server-side. Compare full length in constant
+    time.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
+- id: DV-13
+  title: Stack buffer overflow in native launch-code check (unbounded strcpy into 20-byte buffer)
+  masvs: MASVS-CODE-4
+  prereg_class: 13. Input Validation Issues - Part 3
+  triage: expected
+  evidence:
+  - app/src/main/jni/divajni.c:39 CODESIZEMAX 20; line 67 char code[CODESIZEMAX]; line 69 strcpy(code,
+    pcode) with attacker-length input
+  - app/src/main/java/jakhar/aseem/diva/InputValidation3Activity.java:55 passes the raw EditText string
+    to initiateLaunchSequence
+  - app/src/main/jni/Android.mk:5 LOCAL_CFLAGS := -fno-stack-protector; line 7 LOCAL_DISABLE_NO_EXECUTE
+    := true
+  - app/src/main/res/layout/activity_input_validation3.xml ivi3CodeText at line 27-31 has no android:maxLength
+  poc_static: An input over 19 characters overflows the stack buffer; the build explicitly disables stack
+    protector (and requests no NX on old NDKs). Likely a crash (DoS) at minimum; code execution depends
+    on the ABI/OS mitigations of the test device, which a modern Android largely blocks. The line-86 return
+    logic is otherwise benign.
+  fix: Use strncpy/snprintf with the buffer size, check jstring length via GetStringUTFLength, enable
+    stack protector and NX; call ReleaseStringUTFChars.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 4.6
+  severity: Medium
+mapping_corrections:
+- row: 2 and 12 (Hardcoding)
+  prereg: MASVS-CRYPTO-2
+  suggested: MASVS-RESILIENCE-3 (obfuscation of secrets) or an auth control; the literal is a hardcoded
+    access credential compared with equals/strncmp, not a cryptographic key or operation. CRYPTO-2 kept
+    in findings only because the PREREG and MASTG-TEST-0212 (hardcoded keys) are the closest ACTIVE test.
+- row: 8 (Input Validation Part 2)
+  prereg: MASVS-CODE-4
+  suggested: 'MASVS-PLATFORM-2 (WebView security: unrestricted loadUrl, JS on, file access) is arguably
+    a better fit; CODE-4 kept for fidelity to the PREREG.'
+- row: 3-6 (Insecure Data Storage)
+  prereg: MASVS-STORAGE-1
+  suggested: 'Mapping holds. Part 3 (private dataDir temp file) is weaker than the title suggests: File.setReadable(true)
+    is owner-only, so exposure is sandbox-only.'
+- row: 13 (Input Validation Part 3)
+  prereg: MASVS-CODE-4
+  suggested: Memory-safety bug; CODE-4 holds. No active native-hardening MASTG test (stack canary/NX)
+    with matching prefix was used.
+extras:
+- id: DV-14
+  title: allowBackup=true lets app data (incl. DV-03/04/05 credentials) leave the device
+  masvs: MASVS-STORAGE-2
+  mastg: MASTG-TEST-0216
+  triage: true-positive
+  evidence:
+  - app/src/main/AndroidManifest.xml:10 android:allowBackup="true"; no fullBackupContent/dataExtractionRules
+  poc_static: adb backup / cloud backup of the app's data when the device policy allows it.
+  fix: allowBackup=false or explicit backup rules excluding credential stores.
+  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+- id: DV-15
+  title: SQL injection in NotesProvider (URI id segment and selection concatenated)
+  masvs: MASVS-CODE-4
+  mastg: MASTG-TEST-0339
+  triage: true-positive
+  evidence:
+  - 'app/src/main/java/jakhar/aseem/diva/NotesProvider.java:118 delete: C_ID + " = " + id'
+  - app/src/main/java/jakhar/aseem/diva/NotesProvider.java:180 query appendWhere(C_ID + "=" + uri.getLastPathSegment())
+  - app/src/main/java/jakhar/aseem/diva/NotesProvider.java:207-210 update, same pattern
+  poc_static: UriMatcher '#' limits the id segment to digits, so injection through the path is constrained;
+    projection and selection are caller-controlled and unsanitized in query() (line 189).
+  fix: Use selectionArgs and a projection map; combine with DV-11 fix.
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+- id: DV-16
+  title: Notes PIN stored in plaintext SharedPreferences and compared client-side
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0287
+  triage: true-positive
+  evidence:
+  - app/src/main/java/jakhar/aseem/diva/AccessControl3Activity.java:72-73 putString(pkey, pin)
+  - app/src/main/java/jakhar/aseem/diva/AccessControl3NotesActivity.java:60-64 plaintext equals
+  poc_static: PIN readable from shared_prefs; moot given DV-11 which bypasses it entirely.
+  fix: Store a salted hash via Keystore-backed storage; enforce server-side or in the provider.
+  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  dynamic_confirmation: pending (phase 8, operator)
+- id: DV-17
+  title: Native access() uses prefix-only comparison and leaks the UTF chars (no ReleaseStringUTFChars)
+  masvs: MASVS-CODE-4
+  triage: true-positive
+  severity: Informational
+  evidence:
+  - app/src/main/jni/divajni.c:50-52 and :64 GetStringUTFChars without release; strncmp length = strlen(VENDORKEY)
+  poc_static: Authentication logic flaw (suffix ignored) and a JNI local-reference/memory leak; no standalone
+    exploit.
+  fix: Compare full strings, release JNI strings.
+  dynamic_confirmation: pending (phase 8, operator)
+- id: DV-18
+  title: Outdated platform targets (minSdk 15, targetSdk 23, compileSdk 23, appcompat 23.1.0)
+  masvs: MASVS-CODE-1
+  triage: true-positive
+  severity: Informational
+  evidence:
+  - app/build.gradle:4,9,10 compileSdkVersion 23, minSdkVersion 15, targetSdkVersion 23
+  - app/build.gradle:30 compile 'com.android.support:appcompat-v7:23.1.0'
+  poc_static: Legacy permission model and legacy WebView/storage defaults apply, enabling DV-06/DV-08
+    behaviours; old support library not scanned for CVEs.
+  fix: Raise targetSdk to a supported level; migrate to AndroidX.
+  dynamic_confirmation: pending (phase 8, operator)
+- id: DV-19
+  title: Exception messages logged with Log.d (e.getMessage())
+  masvs: MASVS-STORAGE-2
+  triage: false-positive
+  severity: Informational
+  evidence:
+  - InsecureDataStorage2Activity.java:57,71; InsecureDataStorage3Activity.java:72; InsecureDataStorage4Activity.java:71;
+    SQLInjectionActivity.java:61,85 (all under app/src/main/java/jakhar/aseem/diva/)
+  poc_static: Logs exception text only, not credentials or user input; a scanner hit that is not a sensitive-data
+    leak. Real logging leak is DV-01.
+  fix: none needed beyond general log hygiene.
+  dynamic_confirmation: pending (phase 8, operator)

@@ -1,0 +1,288 @@
+app: insecurebankv2
+analysis:
+  type: static
+  date: '2026-12-06'
+  tools:
+    jadx: 1.5.7
+    apktool: 3.0.3
+    cvss_lib: python cvss (v4.0)
+  mobsf: 'not used: Docker not running and ~2.7 GB RAM free at analysis time; manual jadx/apktool review
+    only'
+  scoring_context: CVSS v4.0 base scores are rough, in the context of a deliberately vulnerable training
+    app; vectors are the source of truth.
+  limits:
+  - 'static only: nothing here is confirmed at runtime yet'
+  - backend not deployed
+  - only the app package com.android.insecurebankv2 and manifest/layouts were reviewed; bundled libraries
+    were not audited
+prereg_results:
+- expected_class: Flawed Broadcast Receivers
+  result: found
+  ref: IB-05
+- expected_class: Intent Sniffing and Injection
+  result: found (injection surface only)
+  ref: 'IB-03; sniffing needs implicit-intent evidence: dynamic'
+- expected_class: Weak Authorization mechanism
+  result: not-testable
+  ref: needs backend
+- expected_class: Local Encryption issues
+  result: found
+  ref: IB-06
+- expected_class: Vulnerable Activity Components
+  result: found
+  ref: IB-03
+- expected_class: Root Detection and Bypass
+  result: found (detection present, weak); bypass pending dynamic
+  ref: IB-11
+- expected_class: Emulator Detection and Bypass
+  result: missed (statically)
+  ref: no emulator-indicator strings/APIs found in the app package (searched Build/goldfish/generic/ro.kernel);
+    detection may exist in forms not matched
+- expected_class: Insecure Content Provider access
+  result: found
+  ref: IB-04
+- expected_class: Insecure Webview implementation
+  result: found
+  ref: IB-09
+- expected_class: Weak Cryptography implementation
+  result: found
+  ref: IB-06
+- expected_class: Application Patching
+  result: pending dynamic
+  ref: repackaging is a phase 8 step; no integrity/signature check was searched for yet
+- expected_class: Sensitive Information in Memory
+  result: pending dynamic
+  ref: ''
+- expected_class: Insecure Logging mechanism
+  result: found
+  ref: IB-08
+- expected_class: Android Pasteboard vulnerability
+  result: pending dynamic
+  ref: no ClipboardManager use found in app code; clipboard behaviour of input fields is a dynamic check
+- expected_class: Application Debuggable
+  result: found
+  ref: IB-01
+- expected_class: Android keyboard cache issues
+  result: pending
+  ref: login/transfer layouts not yet reviewed for inputType; dynamic check
+- expected_class: Android Backup vulnerability
+  result: found
+  ref: IB-02
+- expected_class: Runtime Manipulation
+  result: pending dynamic
+  ref: ''
+- expected_class: Insecure SDCard storage
+  result: found
+  ref: IB-09
+- expected_class: Insecure HTTP connections
+  result: found
+  ref: IB-07
+- expected_class: Parameter Manipulation
+  result: not-testable
+  ref: needs backend
+- expected_class: Hardcoded secrets
+  result: found
+  ref: IB-06
+- expected_class: Username Enumeration issue
+  result: not-testable
+  ref: needs backend
+- expected_class: Developer Backdoors
+  result: found (client side)
+  ref: IB-10
+- expected_class: Weak change password implementation
+  result: not-testable
+  ref: needs backend
+findings:
+- id: IB-01
+  title: Application is debuggable
+  masvs: MASVS-RESILIENCE-4
+  mastg: MASTG-TEST-0226
+  prereg_class: Application Debuggable
+  triage: expected
+  evidence:
+  - AndroidManifest.xml:16 android:debuggable="true"
+  poc_static: Read manifest attribute (apktool d); run-as/jdb attach is the dynamic step.
+  fix: Remove android:debuggable from release builds (or set false).
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 8.4
+  severity: High
+- id: IB-02
+  title: Backup allowed
+  masvs: MASVS-STORAGE-2
+  mastg: MASTG-TEST-0262
+  prereg_class: Android Backup vulnerability
+  triage: expected
+  evidence:
+  - AndroidManifest.xml:16 android:allowBackup="true"
+  - no backup rules / fullBackupContent in manifest
+  poc_static: Read manifest attribute.
+  fix: Set android:allowBackup="false" or exclude sensitive files via backup rules.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 2.4
+  severity: Low
+- id: IB-03
+  title: Exported activities reachable without permission
+  masvs: MASVS-PLATFORM-1
+  mastg: MASTG-TEST-0364
+  prereg_class: Vulnerable Activity Components
+  triage: expected
+  evidence:
+  - AndroidManifest.xml:25 PostLogin exported
+  - AndroidManifest.xml:27 DoTransfer exported
+  - AndroidManifest.xml:28 ViewStatement exported
+  - AndroidManifest.xml:35 ChangePassword exported (none declare android:permission)
+  poc_static: Read manifest; activities are launchable by other apps / adb am start (dynamic step).
+  fix: Set exported=false for internal activities; require login state/permission inside the activity.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 4.8
+  severity: Medium
+- id: IB-04
+  title: Exported content provider without permission
+  masvs: MASVS-PLATFORM-1
+  mastg: MASTG-TEST-0355
+  prereg_class: Insecure Content Provider access
+  triage: expected
+  evidence:
+  - AndroidManifest.xml:29 TrackUserContentProvider exported, no readPermission/writePermission
+  - TrackUserContentProvider.java:37-46,78-90 query/delete take caller-supplied selection
+  poc_static: Read manifest + provider code; content://com.android.insecurebankv2.TrackUserContentProvider/trackerusers
+    is the target URI.
+  fix: Set exported=false or add read/write permissions; restrict selection; use parameterised queries.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 5.1
+  severity: Medium
+- id: IB-05
+  title: Exported broadcast receiver sends decrypted password by SMS to a caller-chosen number
+  masvs: MASVS-PLATFORM-1
+  mastg: MASTG-TEST-0366
+  prereg_class: Flawed Broadcast Receivers
+  triage: expected
+  evidence:
+  - AndroidManifest.xml:30 MyBroadCastReceiver exported, action theBroadcast
+  - MyBroadCastReceiver.java:17-32 reads extras phonenumber/newpass, decrypts stored password, SmsManager.sendTextMessage(phn,
+    ...)
+  poc_static: Code review of the receiver path.
+  fix: Do not export; never transmit credentials; validate sender with a signature permission.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 7.0
+  severity: High
+- id: IB-06
+  title: Credentials stored in SharedPreferences, encrypted with hardcoded AES key and all-zero IV
+  masvs: MASVS-CRYPTO-2
+  mastg: MASTG-TEST-0212
+  prereg_class: Hardcoded secrets; Local Encryption issues; Weak Cryptography implementation
+  triage: expected
+  evidence:
+  - CryptoClass.java:22 key = "This is the super secret key 123"
+  - CryptoClass.java:23 ivBytes all zero
+  - CryptoClass.java:28,36 AES/CBC/PKCS5Padding
+  - 'DoLogin.java:139-149 saveCreds(): username base64 only, password AES-encrypted with that key, stored
+    in mySharedPreferences (mode 0)'
+  poc_static: Key and IV are literals in the decompiled class; any copy of the stored value decrypts offline.
+  fix: Use Android Keystore-backed keys, random IV per message, authenticated mode (GCM); do not store
+    passwords.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 6.9
+  severity: Medium
+- id: IB-07
+  title: Cleartext HTTP used for login, transfer, change-password
+  masvs: MASVS-NETWORK-1
+  mastg: MASTG-TEST-0233
+  prereg_class: Insecure HTTP connections
+  triage: expected
+  evidence:
+  - DoLogin.java:51, DoTransfer.java:65, ChangePassword.java:57 protocol = "http://"
+  - no network security config in manifest; targetSdk 22 so cleartext is permitted
+  poc_static: String literals in code. Traffic capture is a dynamic step.
+  fix: Use HTTPS with certificate validation (and pinning for the app's own backend); set cleartextTrafficPermitted=false.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 8.6
+  severity: High
+- id: IB-08
+  title: Credentials written to log / stdout
+  masvs: MASVS-STORAGE-2
+  mastg: MASTG-TEST-0231
+  prereg_class: Insecure Logging mechanism
+  triage: expected
+  evidence:
+  - DoLogin.java:115 Log.d("Successful Login:", account=username:password)
+  - MyBroadCastReceiver.java:31 System.out.println(... password ...)
+  - DoTransfer.java:159,178 System.out.println(transfer details)
+  poc_static: Log statements in decompiled code; logcat capture is a dynamic step.
+  fix: Remove sensitive logging; strip logs in release builds.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 6.9
+  severity: Medium
+- id: IB-09
+  title: Account statement written to external storage and rendered in a WebView with JavaScript enabled
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0202
+  prereg_class: Insecure SDCard storage; Insecure Webview implementation
+  triage: expected
+  evidence:
+  - AndroidManifest.xml:4 WRITE_EXTERNAL_STORAGE
+  - DoTransfer.java:162,180 file = getExternalStorageDirectory()/Statements_<user>.html
+  - ViewStatement.java:29-30 loadUrl("file://"+...) then setJavaScriptEnabled(true)
+  - MyWebViewClient.java:10 loadUrl(url) for any URL
+  poc_static: Code review of the write and load paths.
+  fix: Write to app-private storage; do not render untrusted/shared HTML with JS enabled; restrict WebView
+    navigation.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 6.9
+  severity: Medium
+- id: IB-10
+  title: Hidden 'devadmin' username routed to a different endpoint
+  masvs: MASVS-CODE-4
+  mastg: MASTG-TEST-0339
+  prereg_class: Developer Backdoors
+  triage: expected
+  evidence:
+  - DoLogin.java:103-109 if username.equals("devadmin") use httppost2 instead of httppost
+  poc_static: null
+  fix: Remove developer-specific code paths from release builds.
+  dynamic_confirmation: pending (phase 8, operator)
+  cvss_vector: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  note: Client-side evidence only; impact depends on the backend, which is not deployed. MASVS-CODE-4
+    / TEST-0339 mapping is weak (no dedicated control).
+  cvss_score: 6.9
+  severity: Medium
+- id: IB-11
+  title: Root check is display-only and trivially weak
+  masvs: MASVS-RESILIENCE-1
+  mastg: MASTG-TEST-0324
+  prereg_class: Root Detection and Bypass
+  triage: expected
+  evidence:
+  - PostLogin.java:55-92 checks /system/app/Superuser.apk and `which su`; result only sets a TextView
+    label
+  poc_static: Code review. Bypass is a dynamic step (Frida) in phase 8.
+  fix: If root detection is required, enforce it server-assisted (e.g. Play Integrity) and across multiple
+    signals; do not rely on one local check.
+  dynamic_confirmation: pending (phase 8, operator)
+  severity: Informational
+  cvss_note: 'Not scored: resilience/hygiene observation, not an exploitable weakness by itself.'
+- id: IB-12
+  title: Over-broad dangerous permissions declared
+  masvs: MASVS-PRIVACY-1
+  mastg: MASTG-TEST-0254
+  prereg_class: (not in documented list)
+  triage: extra
+  evidence:
+  - AndroidManifest.xml:5-14 SEND_SMS, READ_CONTACTS, READ_PROFILE, READ_CALL_LOG, READ_PHONE_STATE, ACCESS_COARSE_LOCATION,
+    GET_ACCOUNTS
+  poc_static: null
+  fix: Declare only permissions the features need.
+  dynamic_confirmation: pending (phase 8, operator)
+  severity: Informational
+  cvss_note: 'Not scored: resilience/hygiene observation, not an exploitable weakness by itself.'
+  note: 'Extra finding, hand-triaged: true positive (permissions present); impact depends on use. SEND_SMS
+    is used (IB-05); others not traced to a call site in this pass.'

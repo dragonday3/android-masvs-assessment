@@ -1,0 +1,75 @@
+app: uncrackable-l3
+analysis:
+  type: static
+  date: 2026-12-06
+  tools: {jadx: 1.5.7, apktool: 3.0.3}
+  mobsf: "not used: Docker not running, ~2.7 GB RAM free"
+  evidence_base: "D:/Kairu/mobile-tools/out/l3 (jadx/sources, apktool/); file:line below is relative to it. Native refs are libfoo.so@virtual-address"
+  native_tooling: "llvm-objdump / llvm-readelf / llvm-strings from the already-installed Android NDK 28.2 (no install); python 3.10 for the XOR"
+  limits:
+    - "static only; app not run, no emulator, no Frida"
+    - "native analysis done in full on lib/x86_64/libfoo.so only; the 16-byte rodata constant 1d081113...5a1d1315 is present in all four ABIs and the 8-byte tail 080e5a0017081314 also in arm64-v8a, but the other ABIs were not disassembled"
+    - "the large obfuscated function at x86_64 0x12c0 (about 2200 lines of malloc/linked-list junk) was not fully read; secret bytes are taken from its only stores into the output buffer (0x3419-0x3434), found by grepping every store via the destination register"
+    - "only app-package classes reviewed in depth, support libs not reviewed"
+outcome: "solved statically by native library review (XOR of a constant in libfoo.so with the Java-supplied xorkey)"
+outcome_detail: >
+  Secret recovered statically: "making owasp great again" (24 bytes).
+  Method: CodeCheck.check_code -> native bar (CodeCheck.java:7,9). x86_64 libfoo.so bar@0x3a70 requires input length 0x18 (0x3acd) and
+  for each i checks input[i] == buf40[i] XOR S[i] (loop 0x3ae0-0x3b12), where buf40 is the global at 0x7040 and S is a 24-byte stack buffer
+  filled by the function at 0x12c0 (called at 0x3aa5). That function's only writes into the destination are at 0x341f-0x3434:
+  16 bytes from .rodata 0x3b40 = 1d081113 0f174915 0d000319 5a1d1315, then qword 0x14130817005a0e08 (LE bytes 08 0e 5a 00 17 08 13 14).
+  buf40 is zeroed by the .init_array routine (0x38a0, 0x38c7-0x38d1) and then overwritten by MainActivity.init(byte[]) (init@0x3a00, strncpy 0x18 bytes,
+  0x3a2b-0x3a33) with the Java constant xorkey = "pizzapizzapizzapizzapizz" (MainActivity.java:25,81). XOR of S with that key
+  (python) = "making owasp great again". The same check is gated by counter 0x705c == 2 (cmpl at 0x3a99): init_array increments it (0x38d8)
+  and init() increments it (0x3a4f).
+dynamic_confirmation: pending (phase 8, operator)
+prereg_results:
+  - expected_class: "Secret string recovered from the app (documented objective)"
+    result: found
+    ref: "l3/apktool/lib/x86_64/libfoo.so@0x3a70-0x3b1b, .rodata@0x3b40-0x3b4f, 0x341f-0x3434; l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:25,81; secret: making owasp great again"
+  - expected_class: "Root / environment checks present (AI-prior hypothesis)"
+    result: found
+    ref: "l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:99 calling util/RootDetection.java:9-14 (su in PATH), :17-19 (test-keys), :22-29 (7 su paths)"
+  - expected_class: "Debugger / dynamic-analysis detection present (AI-prior hypothesis)"
+    result: found
+    ref: "Java: MainActivity.java:83-97 (Debug.isDebuggerConnected poll then dialog and System.exit), MainActivity.java:99 + util/IntegrityCheck.java:8 (debuggable flag). Native x86_64: init@0x3a00 -> 0x3910 fork + ptrace(ATTACH) self-trace; thread@0x37c0 reads /proc/self/maps (rodata 0x3b50) and strstr for 'frida' / 'xposed' (rodata 0x3b60-0x3b6a), usleep loop, on hit logs 'Tampering detected! Terminating...' then goodbye() 0x3740 raise/_exit"
+  - expected_class: "Anti-tampering / integrity check present (AI-prior hypothesis)"
+    result: found
+    ref: "l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:48-77 (CRC32 of lib/<abi>/libfoo.so for 4 ABIs vs res strings, and of classes.dex vs native baz()); l3/apktool/res/values/strings.xml:44,46,55,56 (arm64_v8a 1608485481, armeabi_v7a 881998371, x86 1618896864, x86_64 2856060114); l3/apktool/lib/x86_64/libfoo.so@0x3a60 (baz returns 0x18110e3 = 25170147). Mismatch sets tampered=31337 (MainActivity.java:61,68) -> dialog 'Rooting or tampering detected.' (line 99-100)"
+protections_observed:
+  - title: "Root detection (su in PATH, test-keys, known su paths) in Java"
+    masvs: MASVS-RESILIENCE-1
+    mastg: MASTG-TEST-0324
+    evidence: ["l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:99", "l3/jadx/sources/sg/vantagepoint/util/RootDetection.java:9-29"]
+    bypass_hint_for_dynamic_phase: "Hook RootDetection.checkRoot1/2/3 to return false (or System.exit/showDialog); not triggered on stock-keys non-rooted device."
+  - title: "Debugger detection: Java isDebuggerConnected poll + debuggable flag, native fork/ptrace self-attach"
+    masvs: MASVS-RESILIENCE-4
+    mastg: MASTG-TEST-0352
+    evidence: ["l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:83-97", "l3/jadx/sources/sg/vantagepoint/util/IntegrityCheck.java:8", "l3/apktool/lib/x86_64/libfoo.so@0x3910-0x39ed (fork, ptrace, waitpid)", "l3/apktool/lib/x86_64/libfoo.so@0x3a00 (init calls 0x3910)"]
+    bypass_hint_for_dynamic_phase: "Do not attach a debugger; stub the 0x3910 routine (fork) via Frida at init; init() must still run its strncpy and counter increment or bar() stays false."
+  - title: "Hook-framework detection: background thread scans /proc/self/maps for 'frida' and 'xposed', kills the process on match"
+    masvs: MASVS-RESILIENCE-4
+    mastg: MASTG-TEST-0341
+    evidence: ["l3/apktool/lib/x86_64/libfoo.so@0x37c0-0x3896 (fopen/fgets/strstr/usleep)", "l3/apktool/lib/x86_64/libfoo.so .rodata@0x3b50-0x3b6a ('/proc/self/maps', 'frida', 'xposed')", "l3/apktool/lib/x86_64/libfoo.so@0x38a0 (.init_array entry starts the thread at load)", "l3/apktool/lib/x86_64/libfoo.so@0x3740 (goodbye: raise, _exit)"]
+    bypass_hint_for_dynamic_phase: "Frida will be detected: use a renamed/stealth gadget, or hook fopen/strstr so '/proc/self/maps' reads are filtered, or hook goodbye (0x3740) to a no-op. Detection starts at library load (init_array), so spawn-time hooking is needed."
+  - title: "Integrity check: CRC32 of classes.dex and of the four libfoo.so ABIs compared against expected values (strings.xml and native baz)"
+    masvs: MASVS-RESILIENCE-2
+    evidence: ["l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:48-77", "l3/apktool/res/values/strings.xml:44,46,55,56", "l3/apktool/lib/x86_64/libfoo.so@0x3a60"]
+    bypass_hint_for_dynamic_phase: "Repackaging breaks it (CRC change). On an unmodified APK it passes. If repackaged, hook verifyLibs (MainActivity.java:48) to a no-op or force MainActivity.tampered back to 0 before line 99, and neutralise the baz comparison."
+  - title: "Obfuscated native secret check: XOR with Java-supplied key, junk/opaque-predicate code ('_1_sub_doit__opaque_list*' symbols, ~2200-line megaInit), key passed at runtime via init(byte[])"
+    masvs: MASVS-RESILIENCE-3
+    mastg: MASTG-TEST-0369
+    evidence: ["l3/apktool/lib/x86_64/libfoo.so@0x12c0-0x3438", "l3/apktool/lib/x86_64/libfoo.so dynsym _1_sub_doit__opaque_list1_1 / _list2_1 (.bss 0x7018, 0x7028)", "l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:25,81"]
+    bypass_hint_for_dynamic_phase: "Not required (secret recovered statically). Dynamic confirmation: type the recovered string, or dump buf at 0x7040 and the stack buffer in bar()."
+extras:
+  - title: "Hard-coded XOR key 'pizzapizzapizzapizzapizz' in Java; secret is only XOR-masked (not encrypted)"
+    triage: true-positive
+    evidence: ["l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:25,81", "l3/apktool/lib/x86_64/libfoo.so@0x3a2b-0x3a33"]
+  - title: "Expected CRC values and checksum mismatches logged via Log.v (CRC of each lib and classes.dex)"
+    triage: true-positive
+    evidence: ["l3/jadx/sources/sg/vantagepoint/uncrackable3/MainActivity.java:59,62,66,69"]
+    note: "low-impact info leak in logcat, aids tamper-bypass; not a crackme objective"
+  - title: "android:allowBackup=\"true\" in manifest"
+    triage: false-positive
+    evidence: ["l3/apktool/AndroidManifest.xml:3"]
+    note: "no stored data in the app; not exploitable here"

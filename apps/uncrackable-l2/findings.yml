@@ -1,0 +1,69 @@
+app: uncrackable-l2
+analysis:
+  type: static
+  date: 2026-12-06
+  tools: {jadx: 1.5.7, apktool: 3.0.3}
+  mobsf: "not used: Docker not running, ~2.7 GB RAM free"
+  evidence_base: "D:/Kairu/mobile-tools/out/l2 (jadx/sources, apktool/); file:line below is relative to it. Native refs are libfoo.so@virtual-address"
+  native_tooling: "llvm-objdump / llvm-readelf from the already-installed Android NDK 28.2 (no install); python 3.10 for byte checks"
+  limits:
+    - "static only; app not run, no emulator, no Frida"
+    - "native analysis done in full on lib/x86_64/libfoo.so only; arm64-v8a, armeabi-v7a also contain the rodata 'Thanks for all t' block but were not disassembled; the x86 build does not contain that block contiguously and was not examined"
+    - "only app-package classes (sg.vantagepoint.*) reviewed in depth, support libs not reviewed"
+outcome: "solved statically by native library review (plaintext comparison constant in libfoo.so bar())"
+outcome_detail: >
+  Secret recovered statically: "Thanks for all the fish" (23 bytes).
+  Method: MainActivity -> CodeCheck.a -> native bar(byte[]) (CodeCheck.java:5,8; MainActivity.java:78). In
+  lib/x86_64/libfoo.so, Java_sg_vantagepoint_uncrackable2_CodeCheck_bar at 0x1110 builds the expected string on the stack:
+  16 bytes from .rodata 0x11c0 ("Thanks for all t", movaps at 0x113f), dword 0x66206568 ("he f", 0x114a), word 0x7369 ("is", 0x1152),
+  byte 0x68 ("h", 0x1159); it then requires GetArrayLength == 0x17 (0x1181) and strncmp(input, expected, 0x17) == 0 (0x118e-0x1198).
+  No transformation or encryption, the comparison string is assembled from immediates. Caveat: bar() returns false unless a flag at
+  0x400c equals 1 (cmpb at 0x112d); that flag is set to 1 by Java_..._MainActivity_init (0x1106) after its anti-debug setup (call to 0x8d0),
+  so the check is only live once init() has run (it is called first in onCreate, MainActivity.java:44). This does not change the recovered string.
+dynamic_confirmation: pending (phase 8, operator)
+prereg_results:
+  - expected_class: "Secret string recovered from the app (documented objective)"
+    result: found
+    ref: "l2/apktool/lib/x86_64/libfoo.so@0x1110-0x1198 and .rodata@0x11c0; secret: Thanks for all the fish"
+  - expected_class: "Root / environment checks present (AI-prior hypothesis)"
+    result: found
+    ref: "l2/jadx/sources/sg/vantagepoint/uncrackable2/MainActivity.java:45 calling a/b.java:9-14 (su in PATH), b.java:17-19 (test-keys), b.java:22-29 (7 su paths)"
+  - expected_class: "Debugger / dynamic-analysis detection present (AI-prior hypothesis)"
+    result: found
+    ref: "Java: MainActivity.java:53-66 (AsyncTask polls Debug.isDebuggerConnected every 100 ms then dialog 'Debugger detected!'), MainActivity.java:48 + a/a.java:8 (debuggable flag). Native: libfoo.so x86_64 init@0x1100 -> 0x8d0 fork(), child ptrace(PTRACE_ATTACH=0x10,getppid()) loop with waitpid, parent thread@0x8a0 waitpid and _exit/pthread_exit. No Frida/hook detection strings"
+  - expected_class: "Anti-tampering mechanism present (named in MASTG credits line)"
+    result: missed
+    ref: "No APK signature, CRC, zip-entry or package-info check in sg.vantagepoint.* Java (reviewed MainActivity, CodeCheck, a/a, a/b); libfoo.so imports (x86_64 dynsym) contain no fopen/open/read/zip functions, so no native file-integrity check either. The only native anti-analysis is the fork+ptrace anti-debug. Reported honestly as not found statically; the self-ptrace could be read as anti-debug, not anti-tamper, so it is listed under RESILIENCE-4."
+  - expected_class: "Security-relevant logic in native code (documented: 'traces of native code')"
+    result: found
+    ref: "l2/jadx/sources/sg/vantagepoint/uncrackable2/CodeCheck.java:5, MainActivity.java:21,39; l2/apktool/lib/{arm64-v8a,armeabi-v7a,x86,x86_64}/libfoo.so; secret check at x86_64 libfoo.so@0x1110"
+protections_observed:
+  - title: "Root detection (su in PATH, test-keys, known su paths) in Java"
+    masvs: MASVS-RESILIENCE-1
+    mastg: MASTG-TEST-0324
+    evidence: ["l2/jadx/sources/sg/vantagepoint/uncrackable2/MainActivity.java:45-47", "l2/jadx/sources/sg/vantagepoint/a/b.java:9-29"]
+    bypass_hint_for_dynamic_phase: "Hook sg.vantagepoint.a.b.a/b/c to return false (or System.exit); not triggered on a stock-keys, non-rooted device."
+  - title: "Debugger detection in Java (Debug.isDebuggerConnected polling) and debuggable-flag check"
+    masvs: MASVS-RESILIENCE-4
+    mastg: MASTG-TEST-0352
+    evidence: ["l2/jadx/sources/sg/vantagepoint/uncrackable2/MainActivity.java:48-50", "l2/jadx/sources/sg/vantagepoint/uncrackable2/MainActivity.java:53-66", "l2/jadx/sources/sg/vantagepoint/a/a.java:8"]
+    bypass_hint_for_dynamic_phase: "Do not attach a Java debugger (Frida attach does not set isDebuggerConnected); or hook Debug.isDebuggerConnected to return false."
+  - title: "Native anti-debug: fork() child ptrace-attaches to its own parent (PTRACE_ATTACH) so a debugger/tracer cannot attach; parent thread exits process if child dies"
+    masvs: MASVS-RESILIENCE-4
+    mastg: MASTG-TEST-0352
+    evidence: ["l2/apktool/lib/x86_64/libfoo.so@0x1100 (Java_..._MainActivity_init)", "l2/apktool/lib/x86_64/libfoo.so@0x8d0-0x9b8 (fork/getppid/ptrace/waitpid)", "l2/apktool/lib/x86_64/libfoo.so@0x8a0 (waitpid thread, _exit)"]
+    bypass_hint_for_dynamic_phase: "Hook fork (return -1 / skip) or hook the init JNI function to a no-op before it runs; spawn-gating with Frida. Remember bar() needs the flag set by init (0x400c), so skipping init entirely makes bar() always false: stub only the 0x8d0 anti-debug call."
+  - title: "Secret check moved to native code (JNI bar), string built from immediates on the stack"
+    masvs: MASVS-RESILIENCE-3
+    mastg: MASTG-TEST-0369
+    evidence: ["l2/jadx/sources/sg/vantagepoint/uncrackable2/CodeCheck.java:5", "l2/apktool/lib/x86_64/libfoo.so@0x1110-0x11b8"]
+    bypass_hint_for_dynamic_phase: "Not required (secret recovered statically). Dynamic confirmation: hook strncmp in libc and read arg 2, or just type the recovered string."
+extras:
+  - title: "Roughly 115 tiny functions each doing 'movl $imm,%eax; ret' (addresses 0x9d0-0x10ff) with no direct call from init or bar in the disassembly: filler/decoy code"
+    triage: true-positive
+    evidence: ["l2/apktool/lib/x86_64/libfoo.so@0x9d0-0x10ff"]
+    note: "observation of obfuscation noise, not a vulnerability; references via indirect means were not ruled out"
+  - title: "android:allowBackup=\"true\" in manifest"
+    triage: false-positive
+    evidence: ["l2/apktool/AndroidManifest.xml:3"]
+    note: "no stored data in the app; not exploitable here"

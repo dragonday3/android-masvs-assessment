@@ -44,4 +44,8 @@ Result values after testing: `found` / `missed` / `not-testable` (reason) / `not
 - Walkthrough and spoiler material in the upstream repos is not consulted before testing; if it is consulted later it is logged under Deviations.
 
 ## Deviations
-_None yet. Any change to the expected list or method after this commit is logged here with the date and reason._
+Logged 2026-12-06 (phase 3, after the preregistration commit 60d0098/95eec31; the expected list and method are unchanged, only mapping/method notes):
+- Method: phase 3 for this app is a **source-code review of the pinned commit**, not analysis of a built APK (no upstream APK; no RAM to build safely). The APK build and SHA-256 pin are still open and are needed for the dynamic phase.
+- Rows 2 and 12: MASVS-CRYPTO-2 fits poorly because the hardcoded literals are access credentials, not cryptographic keys. The matrix mapping is left as is; findings carry the closest active MASTG test (0212) and this caveat.
+- Row 8: MASVS-PLATFORM-2 (WebView) is arguably a better fit than CODE-4.
+- Row 12: decided as native-code after review (the method column said "static+dynamic, Java vs native decided after analysis").
