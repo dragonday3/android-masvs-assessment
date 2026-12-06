@@ -70,7 +70,7 @@ findings:
     checkout attempt. Readable via logcat by adb (and by apps with READ_LOGS on old Android).
   fix: Never log user-entered payment data; log a correlation id only; strip logging in release builds.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 6.8
   severity: Medium
 - id: DV-02
@@ -85,7 +85,7 @@ findings:
     Also see mapping_corrections (this is a hardcoded credential, not a cryptographic key).
   fix: Do not embed secrets in the client; validate server-side or use per-user provisioned credentials.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-03
@@ -104,7 +104,7 @@ findings:
   fix: Do not store third-party passwords; if required use EncryptedSharedPreferences/Keystore-backed
     storage.
   cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-04
@@ -122,7 +122,7 @@ findings:
     INSERT is also injectable (self-injection only, low impact).
   fix: Encrypt (SQLCipher/Keystore) or do not persist; use bound parameters.
   cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-05
@@ -143,7 +143,7 @@ findings:
   fix: Do not persist credentials in files; delete temp files; use encrypted storage if persistence is
     required.
   cvss_vector: CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 2.0
   severity: Low
 - id: DV-06
@@ -162,7 +162,7 @@ findings:
     exposure depends on the test device OS; confirm at runtime.
   fix: Use app-private storage; never write credentials to shared storage.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 6.8
   severity: Medium
 - id: DV-07
@@ -179,7 +179,7 @@ findings:
     is typed by the local user into their own app, so impact is limited to training value.
   fix: Use selectionArgs / bound parameters; allowlist input.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
   mastg: null
@@ -201,7 +201,7 @@ findings:
   fix: Allowlist https and known hosts; disable file access (setAllowFileAccess(false)); keep JS off unless
     needed.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 4.6
   severity: Medium
   mastg: null
@@ -221,7 +221,7 @@ findings:
   fix: android:exported=false, remove the intent-filter, or guard with a signature permission; do not
     embed credentials.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-10
@@ -242,7 +242,7 @@ findings:
   fix: Do not trust caller-supplied flags for authorization; export=false or enforce the check inside
     the component against server/local state.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-11
@@ -262,7 +262,7 @@ findings:
     reads, and can modify or delete, the notes without the PIN.
   fix: exported=false or protect with a signature-level permission; enforce authorization in the provider.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-12
@@ -284,7 +284,7 @@ findings:
   fix: Do not ship secrets in native code either; verify server-side. Compare full length in constant
     time.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-13
@@ -307,7 +307,7 @@ findings:
   fix: Use strncpy/snprintf with the buffer size, check jstring length via GetStringUTFLength, enable
     stack protector and NX; call ReleaseStringUTFChars.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 4.6
   severity: Medium
   mastg: null
@@ -341,7 +341,7 @@ extras:
   poc_static: adb backup / cloud backup of the app's data when the device policy allows it.
   fix: allowBackup=false or explicit backup rules excluding credential stores.
   cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 2.4
   severity: Low
 - id: DV-15
@@ -357,7 +357,7 @@ extras:
     projection and selection are caller-controlled and unsanitized in query() (line 189).
   fix: Use selectionArgs and a projection map; combine with DV-11 fix.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 5.1
   severity: Medium
 - id: DV-16
@@ -371,7 +371,7 @@ extras:
   poc_static: PIN readable from shared_prefs; moot given DV-11 which bypasses it entirely.
   fix: Store a salted hash via Keystore-backed storage; enforce server-side or in the provider.
   cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   cvss_score: 2.4
   severity: Low
 - id: DV-17
@@ -384,7 +384,7 @@ extras:
   poc_static: Authentication logic flaw (suffix ignored) and a JNI local-reference/memory leak; no standalone
     exploit.
   fix: Compare full strings, release JNI strings.
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   mastg: null
   mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 - id: DV-18
@@ -398,7 +398,7 @@ extras:
   poc_static: Legacy permission model and legacy WebView/storage defaults apply, enabling DV-06/DV-08
     behaviours; old support library not scanned for CVEs.
   fix: Raise targetSdk to a supported level; migrate to AndroidX.
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   mastg: null
   mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 - id: DV-19
@@ -412,6 +412,6 @@ extras:
   poc_static: Logs exception text only, not credentials or user input; a scanner hit that is not a sensitive-data
     leak. Real logging leak is DV-01.
   fix: none needed beyond general log hygiene.
-  dynamic_confirmation: pending (phase 8, operator)
+  dynamic_confirmation: pending (phase 8, dynamic)
   mastg: null
   mastg_note: no active Android MASTG test in the pinned release fits this weakness well

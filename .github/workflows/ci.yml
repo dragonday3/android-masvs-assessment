@@ -22,3 +22,9 @@ jobs:
         run: |
           pip install pyyaml
           python scripts/fetch_apps.py
+      - name: CVSS v4.0 scores are current
+        run: |
+          pip install cvss pyyaml
+          python scripts/score_findings.py --check
+      - name: Frida scripts carry provenance/status/MASVS headers
+        run: python scripts/lint_frida.py

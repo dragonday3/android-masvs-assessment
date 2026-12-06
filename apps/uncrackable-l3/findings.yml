@@ -34,7 +34,7 @@ outcome_detail: 'Secret recovered statically: "making owasp great again" (24 byt
   it (0x3a4f).
 
   '
-dynamic_confirmation: pending (phase 8, operator)
+dynamic_confirmation: pending (phase 8, dynamic)
 prereg_results:
 - expected_class: Secret string recovered from the app (documented objective)
   result: found

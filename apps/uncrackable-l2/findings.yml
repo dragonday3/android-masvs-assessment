@@ -29,7 +29,7 @@ outcome_detail: 'Secret recovered statically: "Thanks for all the fish" (23 byte
   This does not change the recovered string.
 
   '
-dynamic_confirmation: pending (phase 8, operator)
+dynamic_confirmation: pending (phase 8, dynamic)
 prereg_results:
 - expected_class: Secret string recovered from the app (documented objective)
   result: found

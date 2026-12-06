@@ -23,7 +23,7 @@ outcome_detail: 'Secret recovered statically: "I want to believe". Method: uncra
   static recovery.
 
   '
-dynamic_confirmation: pending (phase 8, operator)
+dynamic_confirmation: pending (phase 8, dynamic)
 prereg_results:
 - expected_class: Secret string recovered from the app (documented objective)
   result: found

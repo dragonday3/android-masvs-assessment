@@ -9,7 +9,7 @@
 
 ## Method (fixed in advance)
 1. Static: jadx/apktool decompile, manifest review, string/constant review, native library review if a native library is present, with a free disassembler. Record whether the secret can be recovered statically.
-2. Dynamic (phase 8, human operator): Frida-based bypass of whichever checks are found; record the method that finally yields the secret.
+2. Dynamic (phase 8, manual, on a spare phone): Frida-based bypass of whichever checks are found; record the method that finally yields the secret.
 
 ## Expected classes and results
 | Hypothesised class | MASVS v2.1.0 control | Method | Result |
@@ -29,7 +29,7 @@ Result values after testing: `found` / `missed` / `not-testable` (reason) / `not
 - Tool versions are recorded in `findings.yml` when analysis runs. MobSF is used only if memory allows; otherwise this is disclosed per app.
 
 ## AI-assistance disclosure (read this before interpreting results)
-- An AI assistant (Claude) drafts the analysis notes, scripts and report text in this repository. The human operator runs and defends the dynamic steps.
+- An AI assistant (Claude) drafts the analysis notes, scripts and report text in this repository. I run the dynamic steps myself.
 - That AI has very likely seen this app's public walkthroughs and write-ups during training. It cannot unsee them.
 - Therefore the "expected classes" below are taken **only from the app's own upstream documentation** (see "Source of expected classes" above), not from any walkthrough. For this crackme only the first row is documentation-derived; the other rows are AI-prior hypotheses and are labelled as such, and the found/missed table measures **method coverage on a known-vulnerable app, not blind discovery**.
 - Walkthrough and spoiler material in the upstream repos is not consulted before testing; if it is consulted later it is logged under Deviations.
