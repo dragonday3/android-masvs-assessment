@@ -5,7 +5,7 @@
 - Matrix pins: MASVS v2.1.0, MASTG v2.0.0 (matrix/PINNED.yml)
 - Source of expected classes: Upstream `README.md` "Current Challenges include" list (13 challenges) at the pinned commit. Challenge titles are the only documented detail; the mapping to MASVS controls below is the pre-registrant's assumption and may be corrected (logged under Deviations).
 - Scoring: CVSS v4.0, scored in the context of a deliberately vulnerable training app. Per-finding MASVS control and MASTG test ID.
-- Backend: No backend.
+- Backend: none documented upstream.
 
 ## Method (fixed in advance)
 1. Static: build APK from the pinned source (Android SDK / Gradle; native library via the upstream `make` step) and record the build environment; decompile with jadx/apktool; manifest and code review; native library strings/disassembly review; MobSF if memory allows.
@@ -25,7 +25,7 @@
 | 9. Access Control Issues - Part 1 | MASVS-PLATFORM-1 | static+dynamic | pending |
 | 10. Access Control Issues - Part 2 | MASVS-PLATFORM-1 | static+dynamic | pending |
 | 11. Access Control Issues - Part 3 | MASVS-PLATFORM-1 | static+dynamic | pending |
-| 12. Hardcoding Issues - Part 2 | MASVS-CRYPTO-2 | static (native library review) | pending |
+| 12. Hardcoding Issues - Part 2 | MASVS-CRYPTO-2 | static+dynamic (Java vs native decided after analysis) | pending |
 | 13. Input Validation Issues - Part 3 | MASVS-CODE-4 | static+dynamic | pending |
 
 Result values after testing: `found` / `missed` / `not-testable` (reason) / `not-applicable`. Additional findings are listed separately as `extra` with a triage verdict (true / false positive).

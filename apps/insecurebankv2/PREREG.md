@@ -3,7 +3,7 @@
 - Registered: 2026-12-06 (committed before any analysis of this app)
 - App pin: commit 3c8cc3a3ce45ed56d0f58f236b541b41f992e51f; SHA-256 b18af2a0e44d7634bbcdf93664d9c78a2695e050393fcfbb5e8b91f902d194a4 (DATA/apps.yml)
 - Matrix pins: MASVS v2.1.0, MASTG v2.0.0 (matrix/PINNED.yml)
-- Source of expected classes: Upstream `README.markdown` list of included vulnerabilities (25 items) at the pinned commit. The `Spoilers/` and `Walkthroughs/` folders in the upstream repo are NOT read before testing. Items listed upstream as "working on currently" are out of scope.
+- Source of expected classes: Upstream `README.markdown` list of included vulnerabilities (25 items) at the pinned commit. The `Spoilers/` and `Walkthroughs/` folders in the upstream repo are NOT read before testing. Items listed upstream as "working on currently" are out of scope. The MASVS control mapping in the table is the pre-registrant's assumption (e.g. "Application Debuggable" to RESILIENCE-4) and may be corrected, logged under Deviations.
 - Scoring: CVSS v4.0, scored in the context of a deliberately vulnerable training app. Per-finding MASVS control and MASTG test ID (see matrix/masvs_matrix.yml).
 - Backend: Backend (AndroLabServer, Python 2) is **not deployed** in this assessment. Items that need server behaviour are pre-registered as `not-testable`; client-side evidence of the same weakness class may still be recorded as `extra`.
 
