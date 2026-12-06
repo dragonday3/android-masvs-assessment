@@ -15,17 +15,18 @@ controls:
   MASVS-CRYPTO-1:
     status: pending
     apps: [insecurebankv2, diva]
-    tests: [MASTG-TEST-0204, MASTG-TEST-0205, MASTG-TEST-0208, MASTG-TEST-0221, MASTG-TEST-0232, MASTG-TEST-0350]
+    tests: [MASTG-TEST-0204, MASTG-TEST-0205, MASTG-TEST-0208, MASTG-TEST-0221, MASTG-TEST-0232, MASTG-TEST-0312, MASTG-TEST-0350]
   MASVS-CRYPTO-2:
     status: pending
     apps: [insecurebankv2, diva]
-    tests: [MASTG-TEST-0212, MASTG-TEST-0307, MASTG-TEST-0308, MASTG-TEST-0312]
+    tests: [MASTG-TEST-0212, MASTG-TEST-0307, MASTG-TEST-0308]
   MASVS-AUTH-1:
     status: not-testable
     reason: Remote authentication/authorization needs a running backend (InsecureBankv2's AndroLabServer is not deployed in this assessment) and the pinned MASTG release has no active Android test for it.
     apps: []
     tests: []
   MASVS-AUTH-2:
+    # expected result: no biometric API use in InsecureBankv2 (predates BiometricPrompt); recorded as 'not applicable' if so
     status: pending
     apps: [insecurebankv2]
     tests: [MASTG-TEST-0326, MASTG-TEST-0327, MASTG-TEST-0328, MASTG-TEST-0329, MASTG-TEST-0330]
@@ -59,15 +60,16 @@ controls:
     apps: [insecurebankv2, diva]
     tests: [MASTG-TEST-0245]
   MASVS-CODE-2:
-    status: not-testable
-    reason: Enforced app updates (e.g. Play in-app updates) only exist for store-distributed apps; the training apps are sideloaded.
-    apps: []
-    tests: []
+    # expected result: no enforced-update mechanism (sideloaded training apps); static absence check only
+    status: pending
+    apps: [insecurebankv2, diva]
+    tests: [MASTG-TEST-0392, MASTG-TEST-0382]
   MASVS-CODE-3:
     status: pending
     apps: [insecurebankv2, diva]
     tests: [MASTG-TEST-0272, MASTG-TEST-0274]
   MASVS-CODE-4:
+    # 0372/0374/0375 are filed under the CODE category upstream (implicit-intent handling), so they stay here
     status: pending
     apps: [insecurebankv2, diva]
     tests: [MASTG-TEST-0337, MASTG-TEST-0339, MASTG-TEST-0372, MASTG-TEST-0374, MASTG-TEST-0375, MASTG-TEST-0398, MASTG-TEST-0399, MASTG-TEST-0400]

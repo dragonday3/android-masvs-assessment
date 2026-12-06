@@ -34,6 +34,10 @@ def validate(matrix, pinned, pins, app_ids):
             if a not in app_ids:
                 err.append(f"{c}: unknown app {a!r}")
         cat = c.rsplit("-", 1)[0]
+        if cat != "MASVS-RESILIENCE":
+            for a in e.get("apps") or []:
+                if a.startswith("uncrackable-"):
+                    err.append(f"{c}: {a} is a RESILIENCE challenge; map it to MASVS-RESILIENCE only")
         for t in e.get("tests") or []:
             info = pinned["android_tests"].get(t)
             if not info:
