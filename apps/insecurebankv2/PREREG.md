@@ -57,4 +57,7 @@ Result values after testing: `found` / `missed` / `not-testable` (reason) / `not
 - Walkthrough and spoiler material in the upstream repos is not consulted before testing; if it is consulted later it is logged under Deviations.
 
 ## Deviations
-_None yet. Any change to the expected list or method after this commit is logged here with the date and reason._
+Logged 2026-12-06 (phase 3, after the preregistration commit; the expected list and method are unchanged):
+- Findings map some classes differently from the table above: the hardcoded AES key/IV finding (IB-06) is filed under MASVS-CRYPTO-2 (hardcoded key) and also covers the CRYPTO-1 rows (weak/local encryption); the external-storage + WebView finding (IB-09) is filed under MASVS-STORAGE-1 but also covers the PLATFORM-2 WebView row.
+- Static work done in phase 3 added three findings for rows left `pending`/unmapped at registration: IB-13 (Application Patching: no integrity checks in code), IB-14 (keyboard cache), IB-15 (extra: MODE_WORLD_READABLE flag).
+- MobSF was not used (Docker not running, ~2.7 GB RAM free).

@@ -20,8 +20,9 @@ prereg_results:
   result: found
   ref: IB-05
 - expected_class: Intent Sniffing and Injection
-  result: found (injection surface only)
-  ref: 'IB-03; sniffing needs implicit-intent evidence: dynamic'
+  result: pending
+  ref: IB-03 shows exported activities that accept injected intents; sniffing needs implicit-intent evidence
+    (dynamic)
 - expected_class: Weak Authorization mechanism
   result: not-testable
   ref: needs backend
@@ -32,12 +33,12 @@ prereg_results:
   result: found
   ref: IB-03
 - expected_class: Root Detection and Bypass
-  result: found (detection present, weak); bypass pending dynamic
-  ref: IB-11
+  result: found
+  ref: IB-11 (detection present, weak); bypass pending dynamic)
 - expected_class: Emulator Detection and Bypass
-  result: missed (statically)
+  result: missed
   ref: no emulator-indicator strings/APIs found in the app package (searched Build/goldfish/generic/ro.kernel);
-    detection may exist in forms not matched
+    detection may exist in forms not matched (statically)
 - expected_class: Insecure Content Provider access
   result: found
   ref: IB-04
@@ -48,29 +49,30 @@ prereg_results:
   result: found
   ref: IB-06
 - expected_class: Application Patching
-  result: pending dynamic
-  ref: repackaging is a phase 8 step; no integrity/signature check was searched for yet
+  result: found
+  ref: 'IB-13: no signature/integrity API use in app code; repackaging itself is dynamic (phase 8)'
 - expected_class: Sensitive Information in Memory
-  result: pending dynamic
-  ref: ''
+  result: pending
+  ref: dynamic
 - expected_class: Insecure Logging mechanism
   result: found
   ref: IB-08
 - expected_class: Android Pasteboard vulnerability
-  result: pending dynamic
+  result: pending
   ref: no ClipboardManager use found in app code; clipboard behaviour of input fields is a dynamic check
+    (dynamic)
 - expected_class: Application Debuggable
   result: found
   ref: IB-01
 - expected_class: Android keyboard cache issues
-  result: pending
-  ref: login/transfer layouts not yet reviewed for inputType; dynamic check
+  result: found
+  ref: 'IB-14: username/transfer fields lack keyboard-cache protection; effect is a dynamic check'
 - expected_class: Android Backup vulnerability
   result: found
   ref: IB-02
 - expected_class: Runtime Manipulation
-  result: pending dynamic
-  ref: ''
+  result: pending
+  ref: dynamic
 - expected_class: Insecure SDCard storage
   result: found
   ref: IB-09
@@ -87,8 +89,8 @@ prereg_results:
   result: not-testable
   ref: needs backend
 - expected_class: Developer Backdoors
-  result: found (client side)
-  ref: IB-10
+  result: found
+  ref: IB-10 (client side)
 - expected_class: Weak change password implementation
   result: not-testable
   ref: needs backend
@@ -104,9 +106,11 @@ findings:
   poc_static: Read manifest attribute (apktool d); run-as/jdb attach is the dynamic step.
   fix: Remove android:debuggable from release builds (or set false).
   dynamic_confirmation: pending (phase 8, operator)
-  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-  cvss_score: 8.4
-  severity: High
+  cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+  cvss_score: 4.8
+  severity: Medium
+  note: Score assumes a local attacker attaching a debugger via adb with limited impact; static evidence
+    only.
 - id: IB-02
   title: Backup allowed
   masvs: MASVS-STORAGE-2
@@ -171,6 +175,8 @@ findings:
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N
   cvss_score: 7.0
   severity: High
+  note: MyBroadCastReceiver.java:21 also opens the credential prefs with mode 1 (MODE_WORLD_READABLE);
+    effect of that flag on an existing file is not verified (see IB-15).
 - id: IB-06
   title: Credentials stored in SharedPreferences, encrypted with hardcoded AES key and all-zero IV
   masvs: MASVS-CRYPTO-2
@@ -205,6 +211,8 @@ findings:
   cvss_vector: CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
   cvss_score: 8.6
   severity: High
+  note: 'Worst-case assumption: an on-path attacker on the same network reads/modifies cleartext credentials
+    and transfers. Static evidence only; traffic not captured yet.'
 - id: IB-08
   title: Credentials written to log / stdout
   masvs: MASVS-STORAGE-2
@@ -247,14 +255,14 @@ findings:
   triage: expected
   evidence:
   - DoLogin.java:103-109 if username.equals("devadmin") use httppost2 instead of httppost
-  poc_static: null
+  poc_static: 'Code review: DoLogin.java:103-109 picks a different HTTP endpoint when the username is
+    ''devadmin''.'
   fix: Remove developer-specific code paths from release builds.
   dynamic_confirmation: pending (phase 8, operator)
-  cvss_vector: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
   note: Client-side evidence only; impact depends on the backend, which is not deployed. MASVS-CODE-4
     / TEST-0339 mapping is weak (no dedicated control).
-  cvss_score: 6.9
-  severity: Medium
+  severity: Informational
+  cvss_note: 'Not scored: client-side hint only; impact depends on the backend, which is not deployed.'
 - id: IB-11
   title: Root check is display-only and trivially weak
   masvs: MASVS-RESILIENCE-1
@@ -279,10 +287,55 @@ findings:
   evidence:
   - AndroidManifest.xml:5-14 SEND_SMS, READ_CONTACTS, READ_PROFILE, READ_CALL_LOG, READ_PHONE_STATE, ACCESS_COARSE_LOCATION,
     GET_ACCOUNTS
-  poc_static: null
+  poc_static: 'Manifest review: permissions listed at AndroidManifest.xml:5-14.'
   fix: Declare only permissions the features need.
   dynamic_confirmation: pending (phase 8, operator)
   severity: Informational
   cvss_note: 'Not scored: resilience/hygiene observation, not an exploitable weakness by itself.'
   note: 'Extra finding, hand-triaged: true positive (permissions present); impact depends on use. SEND_SMS
     is used (IB-05); others not traced to a call site in this pass.'
+- id: IB-13
+  title: No app-integrity or signature checks in app code
+  masvs: MASVS-RESILIENCE-2
+  mastg: MASTG-TEST-0338
+  prereg_class: Application Patching
+  triage: expected
+  evidence:
+  - no use of GET_SIGNATURES / checkSignatures / getPackageInfo in com.android.insecurebankv2 (grep of
+    jadx sources)
+  poc_static: 'Absence finding: nothing in the app code detects a repackaged APK.'
+  fix: Add server-assisted integrity attestation (e.g. Play Integrity); local checks alone are bypassable.
+  severity: Informational
+  cvss_note: 'Not scored: resilience observation.'
+  dynamic_confirmation: 'pending (phase 8, operator): repackaging and re-signing'
+- id: IB-14
+  title: Username and transfer fields have no keyboard-cache protection (password fields do)
+  masvs: MASVS-PLATFORM-3
+  mastg: MASTG-TEST-0258
+  prereg_class: Android keyboard cache issues
+  triage: expected
+  evidence:
+  - 'res/layout/activity_log_main.xml: loginscreen_username has no inputType/textNoSuggestions; loginscreen_password
+    uses android:password="true"'
+  - 'res/layout/activity_do_transfer.xml: editText_from/to/amount have no inputType flags'
+  poc_static: Layout review only.
+  fix: Use inputType textNoSuggestions (and password types) for sensitive fields.
+  severity: Informational
+  cvss_note: 'Not scored: static layout observation; whether the keyboard actually caches values is a
+    dynamic check.'
+  dynamic_confirmation: pending (phase 8, operator)
+- id: IB-15
+  title: Credential preferences opened with MODE_WORLD_READABLE flag in the receiver
+  masvs: MASVS-STORAGE-1
+  mastg: MASTG-TEST-0287
+  prereg_class: (not in documented list)
+  triage: extra
+  evidence:
+  - MyBroadCastReceiver.java:21 getSharedPreferences("mySharedPreferences", 1)
+  poc_static: Flag use only; DoLogin.java:140 creates the file with mode 0, and the effect on an existing
+    file is not verified.
+  fix: Never use MODE_WORLD_READABLE/WRITEABLE.
+  severity: Informational
+  cvss_note: 'Not scored: exploitability unverified.'
+  note: 'Extra finding, hand-triaged: true positive for the insecure flag; exposure unverified.'
+  dynamic_confirmation: pending (phase 8, operator)

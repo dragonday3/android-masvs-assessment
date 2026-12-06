@@ -11,7 +11,7 @@ check = "--check" in sys.argv
 bad = 0
 for f in sorted(ROOT.glob("apps/*/findings.yml")):
     d = yaml.safe_load(f.read_text(encoding="utf8"))
-    for x in d.get("findings", []):
+    for x in d.get("findings", []) + d.get("extras", []):
         v = x.get("cvss_vector")
         if not v:
             continue

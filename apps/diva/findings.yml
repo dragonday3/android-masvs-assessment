@@ -81,8 +81,8 @@ findings:
   triage: expected
   evidence:
   - app/src/main/java/jakhar/aseem/diva/HardcodeActivity.java:50 .equals("vendorsecretkey")
-  poc_static: The secret is a string literal in classes.dex; any decompile recovers it. Also see mapping_corrections
-    (this is a hardcoded credential, not a cryptographic key).
+  poc_static: The secret is a string literal in the source (APK not built; decompile recovery unverified).
+    Also see mapping_corrections (this is a hardcoded credential, not a cryptographic key).
   fix: Do not embed secrets in the client; validate server-side or use per-user provisioned credentials.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
   dynamic_confirmation: pending (phase 8, operator)
@@ -142,10 +142,10 @@ findings:
     runtime check of file mode needed.
   fix: Do not persist credentials in files; delete temp files; use encrypted storage if persistence is
     required.
-  cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+  cvss_vector: CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
   dynamic_confirmation: pending (phase 8, operator)
-  cvss_score: 5.1
-  severity: Medium
+  cvss_score: 2.0
+  severity: Low
 - id: DV-06
   title: Credentials written to world-readable external storage (/sdcard/.uinfo.txt)
   masvs: MASVS-STORAGE-1
@@ -182,6 +182,8 @@ findings:
   dynamic_confirmation: pending (phase 8, operator)
   cvss_score: 5.1
   severity: Medium
+  mastg: null
+  mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 - id: DV-08
   title: WebView with JavaScript enabled loads any user-supplied URI (file://, javascript:, http)
   masvs: MASVS-CODE-4
@@ -202,6 +204,8 @@ findings:
   dynamic_confirmation: pending (phase 8, operator)
   cvss_score: 4.6
   severity: Medium
+  mastg: null
+  mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 - id: DV-09
   title: API credentials activity reachable by any app via implicit intent action
   masvs: MASVS-PLATFORM-1
@@ -293,7 +297,7 @@ findings:
     pcode) with attacker-length input
   - app/src/main/java/jakhar/aseem/diva/InputValidation3Activity.java:55 passes the raw EditText string
     to initiateLaunchSequence
-  - app/src/main/jni/Android.mk:5 LOCAL_CFLAGS := -fno-stack-protector; line 7 LOCAL_DISABLE_NO_EXECUTE
+  - app/src/main/jni/Android.mk:35 LOCAL_CFLAGS := -fno-stack-protector; line 38 LOCAL_DISABLE_NO_EXECUTE
     := true
   - app/src/main/res/layout/activity_input_validation3.xml ivi3CodeText at line 27-31 has no android:maxLength
   poc_static: An input over 19 characters overflows the stack buffer; the build explicitly disables stack
@@ -306,6 +310,8 @@ findings:
   dynamic_confirmation: pending (phase 8, operator)
   cvss_score: 4.6
   severity: Medium
+  mastg: null
+  mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 mapping_corrections:
 - row: 2 and 12 (Hardcoding)
   prereg: MASVS-CRYPTO-2
@@ -336,6 +342,8 @@ extras:
   fix: allowBackup=false or explicit backup rules excluding credential stores.
   cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
   dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 2.4
+  severity: Low
 - id: DV-15
   title: SQL injection in NotesProvider (URI id segment and selection concatenated)
   masvs: MASVS-CODE-4
@@ -350,6 +358,8 @@ extras:
   fix: Use selectionArgs and a projection map; combine with DV-11 fix.
   cvss_vector: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
   dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 5.1
+  severity: Medium
 - id: DV-16
   title: Notes PIN stored in plaintext SharedPreferences and compared client-side
   masvs: MASVS-STORAGE-1
@@ -362,6 +372,8 @@ extras:
   fix: Store a salted hash via Keystore-backed storage; enforce server-side or in the provider.
   cvss_vector: CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
   dynamic_confirmation: pending (phase 8, operator)
+  cvss_score: 2.4
+  severity: Low
 - id: DV-17
   title: Native access() uses prefix-only comparison and leaks the UTF chars (no ReleaseStringUTFChars)
   masvs: MASVS-CODE-4
@@ -373,6 +385,8 @@ extras:
     exploit.
   fix: Compare full strings, release JNI strings.
   dynamic_confirmation: pending (phase 8, operator)
+  mastg: null
+  mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 - id: DV-18
   title: Outdated platform targets (minSdk 15, targetSdk 23, compileSdk 23, appcompat 23.1.0)
   masvs: MASVS-CODE-1
@@ -385,6 +399,8 @@ extras:
     behaviours; old support library not scanned for CVEs.
   fix: Raise targetSdk to a supported level; migrate to AndroidX.
   dynamic_confirmation: pending (phase 8, operator)
+  mastg: null
+  mastg_note: no active Android MASTG test in the pinned release fits this weakness well
 - id: DV-19
   title: Exception messages logged with Log.d (e.getMessage())
   masvs: MASVS-STORAGE-2
@@ -397,3 +413,5 @@ extras:
     leak. Real logging leak is DV-01.
   fix: none needed beyond general log hygiene.
   dynamic_confirmation: pending (phase 8, operator)
+  mastg: null
+  mastg_note: no active Android MASTG test in the pinned release fits this weakness well
