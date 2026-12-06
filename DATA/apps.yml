@@ -27,7 +27,7 @@ apps:
     url: https://raw.githubusercontent.com/OWASP/mastg/6ebc1aa2b280bffbf5832e0849f079ce44146b6e/Crackmes/Android/Level_01/UnCrackable-Level1.apk
     file: UnCrackable-Level1.apk
     sha256: 1da8bf57d266109f9a07c01bf7111a1975ce01f190b9d914bcd3ae3dbef96f21
-    licence: CC-BY-SA-4.0 (repo licence; confirm crackmes folder notice)
+    licence: CC-BY-SA-4.0 (repo licence; no separate Crackmes notice at pinned commit)
   - id: uncrackable-l2
     name: MASTG UnCrackable App for Android Level 2
     kind: crackme
@@ -36,7 +36,7 @@ apps:
     url: https://raw.githubusercontent.com/OWASP/mastg/6ebc1aa2b280bffbf5832e0849f079ce44146b6e/Crackmes/Android/Level_02/UnCrackable-Level2.apk
     file: UnCrackable-Level2.apk
     sha256: 4c7980ef1f6cc29508f38417c2a5b5b7721eeb4a3d7f00a0c1a08f5192fa6ddd
-    licence: CC-BY-SA-4.0 (repo licence; confirm crackmes folder notice)
+    licence: CC-BY-SA-4.0 (repo licence; no separate Crackmes notice at pinned commit)
   - id: uncrackable-l3
     name: MASTG UnCrackable App for Android Level 3
     kind: crackme
@@ -45,7 +45,7 @@ apps:
     url: https://raw.githubusercontent.com/OWASP/mastg/6ebc1aa2b280bffbf5832e0849f079ce44146b6e/Crackmes/Android/Level_03/UnCrackable-Level3.apk
     file: UnCrackable-Level3.apk
     sha256: 6827f776b7d2844342711be6f13695ae8d1a5f209fc0072dbaf8b85e2fcff4b7
-    licence: CC-BY-SA-4.0 (repo licence; confirm crackmes folder notice)
+    licence: CC-BY-SA-4.0 (repo licence; no separate Crackmes notice at pinned commit)
 deferred:
   - id: dvia-v2
     name: DVIA-v2 (iOS)

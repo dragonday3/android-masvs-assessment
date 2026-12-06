@@ -6,7 +6,7 @@ This repo contains **no app binaries**. `scripts/fetch_apps.py` downloads each a
 |---|---|---|---|
 | InsecureBankv2 | dineshshetty/Android-InsecureBankv2 | MIT | No (download script) |
 | DIVA | payatu/diva-android | GPL-3.0 | No (build from source, Phase 3) |
-| MASTG UnCrackable L1-L3 | OWASP/mastg `Crackmes/Android` | CC BY-SA 4.0 (repo licence) | No (download script) |
+| MASTG UnCrackable L1-L3 | OWASP/mastg `Crackmes/Android` | CC BY-SA 4.0 (repo licence; no separate notice in `Crackmes/` at the pinned commit) | No (download script) |
 | DVIA-v2 (iOS) | prateek147/DVIA-v2 | MIT | Deferred, not in scope yet |
 
 Analysis notes, scripts and reports in this repo are original work or credited adaptations (see each file's provenance header).

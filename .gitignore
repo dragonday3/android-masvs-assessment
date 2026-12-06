@@ -12,6 +12,7 @@ HANDOFF.md
 graphify-out/
 .claude/
 .env
+.env.*
 __pycache__/
 *.pyc
 # analysis scratch output

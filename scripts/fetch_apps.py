@@ -20,9 +20,11 @@ def main():
     for a in apps:
         dest = OUT / a["file"]
         if not a["url"] or not a["sha256"]:
+            # unpinned apps (DIVA until Phase 3) are skipped, not failed
             print(f"SKIP {a['id']}: no pinned download (see DATA/apps.yml)")
             continue
-        if not dest.exists():
+        fresh = not dest.exists()
+        if fresh:
             if "--check-only" in sys.argv:
                 print(f"MISSING {a['id']}"); bad += 1; continue
             req = urllib.request.Request(a["url"], headers={"User-Agent": "mobile-assessment-fetch"})
@@ -31,7 +33,9 @@ def main():
         ok = got == a["sha256"]
         print(("OK   " if ok else "FAIL ") + f"{a['id']} {got}")
         if not ok:
-            dest.unlink(); bad += 1
+            bad += 1
+            if fresh:  # never delete a pre-existing file (check-only is read-only)
+                dest.unlink()
     sys.exit(1 if bad else 0)
 
 
