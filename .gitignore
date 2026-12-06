@@ -19,3 +19,5 @@ __pycache__/
 decompiled/
 jadx-out/
 apktool-out/
+# generated report (built fresh by CI from YAML data, see scripts/gen_report.py)
+report/report.pdf
