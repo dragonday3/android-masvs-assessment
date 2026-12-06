@@ -32,7 +32,6 @@ def findings_of(d):
     out = list(d.get("findings") or [])
     for x in d.get("protections_observed") or []:
         x = dict(x)
-        x.setdefault("title", x.get("title"))
         x.setdefault("triage", "expected")
         out.append(x)
     return out
@@ -111,7 +110,6 @@ def build():
             story.append(p("Findings", H3))
             f_rows = [["ID", "Title", "MASVS", "Severity/CVSS", "Triage"]]
             for x in fs:
-                sev = x.get("severity") or x.get("cvss_score") or ""
                 score = f"{x.get('cvss_score')} {x.get('severity', '')}".strip() if x.get("cvss_score") else (x.get("severity") or "n/a")
                 f_rows.append([p(x.get("id", "")), p(x.get("title", ""), SMALL), p(x.get("masvs", ""), SMALL),
                                 p(score, SMALL), p(x.get("triage", ""), SMALL)])
@@ -124,7 +122,7 @@ def build():
         extras = d.get("extras") or []
         if extras:
             story.append(p(f"Extras (hand-triaged, {len(extras)}): "
-                            + ", ".join(f"{x.get('id', '?')} ({x.get('triage', '?')})" for x in extras), SMALL))
+                            + ", ".join(f"{x.get('id') or x.get('title', '?')} ({x.get('triage', '?')})" for x in extras), SMALL))
         story.append(PageBreak())
 
     out = ROOT / "report" / "report.pdf"

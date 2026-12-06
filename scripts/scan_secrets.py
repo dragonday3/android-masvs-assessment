@@ -17,7 +17,13 @@ SECRET_PATTERNS = {
     "private key block": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     "GitHub token": re.compile(r"gh[pousr]_[A-Za-z0-9]{36}"),
     "Slack token": re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}"),
-    "generic bearer/API key assignment": re.compile(r"(?i)(api[_-]?key|secret|token)\s*[=:]\s*['\"][A-Za-z0-9/+_\-]{20,}['\"]"),
+    # quoted ("key": "...") or bare YAML-style (key: ...) assignment; the charset
+    # excludes whitespace so a quoted natural-language value (e.g. a recovered
+    # training-app secret phrase) can't match the unquoted form.
+    "generic bearer/API key assignment": re.compile(
+        r"(?im)^\s*[\"']?(api[_-]?key|secret|token|password|passwd|access[_-]?key)[\"']?\s*[=:]\s*"
+        r"[\"']?[A-Za-z0-9/+_\-]{20,}[\"']?\s*$"
+    ),
 }
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".apk", ".ipa", ".dex", ".jar", ".pdf"}
 
